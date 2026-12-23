@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Tony Montero Canete},pdftitle={Long intervals without distinct prime multiples}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\im}{im}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{ink}\sffamily ERD\H OS PROBLEM 711 \quad / \quad PARTIAL RESULT}\\[9pt]
+{\LARGE\bfseries Long intervals without distinct prime multiples}\\[8pt]
+{\large Tony Montero Canete}\\[4pt]
+{\small 23 December 2026}
+\end{center}
+\begin{abstract}
+Let $h_{\PP}(n)$ be the least $H$ such that any $H$ consecutive integers
+contain different representatives for the primes up to $n$, each divisible
+by its prime. We refine the lower bound of Chen and Korsky. Centering the
+progressions permits a modulus almost as large as the interval, even when
+it exceeds every prime being represented. A recursive construction at prime
+powers gives a further unbounded factor over the optimized squarefree
+estimate. We give a finite criterion, an asymptotic estimate for our lower
+bound, and a limitation of the criterion for arbitrary residue maps.
+The uniform upper bound conjectured by Erd\H os and Pomerance remains open.
+\end{abstract}
+
+\section{The gain and its scale}
+Let $f(n,m)$ be the least integer $L$ for which $(m,m+L)$ contains
+pairwise distinct integers $a_1,\ldots,a_n$ with $k\mid a_k$ for every
+$1\le k\le n$. Write
+\[
+ F(n)=\max_{m\in\Z} f(n,m)-1,\qquad
+ X=\log n,\quad L_0=\log X,\quad b=\log 2,\quad c=b/2.
+\]
+All logarithms are natural. The shift by one counts the integers inside
+the open interval. The maximum exists by periodicity modulo
+$\operatorname{lcm}(1,\ldots,n)$, and positive starts suffice.
+Problem 711 asks whether $F(n)\le n^{1+o(1)}$.
+The additional question about the divergence of $\max_m f(n,m)-f(n,n)$
+was settled by van Doorn~\cite{vd}. See also \cite{ep,tracker}.
+
+Chen and Korsky~\cite[Theorem 1.3]{ck} showed that
+$\log(h_{\PP}(n)/n)\ge(c-o(1))X/L_0$, adapting Green and
+Ruzsa's quadratic construction~\cite[\S5]{gr}. They also give
+$F(n)\le n^{4/3+o(1)}$. Shin~\cite{shin} gives
+$F(n)\ll n^{4/3}/(\log(2n))^{1/3}$.
+For a first version of our result let $p_i$ denote the $i$th prime, including
+$2$, and define
+\[
+ r(X)=\max\left\{r:\sum_{i=1}^{r}(\log p_i-c)\le X\right\},
+ \qquad \rho=\frac{\log(4/3)}{\log 2}.
+\]
+\begin{theorem}\label{simple}
+As $n\to\infty$,
+\begin{align}
+ \log\frac{F(n)}n\ \ge\ \log\frac{h_{\PP}(n)}n
+ &\ge c\,r(X)+\left(\frac{c}{\rho}+o(1)\right)
+             \frac{X^\rho}{L_0^2},\label{explicit}\\
+ c\,r(X)&=c\,\frac{X}{L_0}+c(1+c)\frac{X}{L_0^2}
+                      +O\!\left(\frac{X}{L_0^3}\right).\label{second}
+\end{align}
+\end{theorem}
+The two scales serve different purposes. With a squarefree modulus at
+most $n$, the largest possible number of prime factors is
+$X/L_0+X/L_0^2+O(X/L_0^3)$ by the prime number theorem.
+Allowing $Q>n$ through the signed indices accounts for the extra $c^2 X/L_0^2$ in the logarithm.
+The additional term in \eqref{explicit} compares to the \emph{exact}
+adjusted primorial index, since the error in \eqref{second} is much
+larger than that term. Section~\ref{barrier} makes these comparisons
+precise for the certificate used here.
+
+\section{A finite criterion with signed indices}
+For a modulus $Q\ge2$ write $U_Q=(\Z/Q\Z)^\times$. For any map
+$g:U_Q\to\Z/Q\Z$ set
+\[
+ D_Q(g)=\frac{1}{Q^2}\sum_{j\bmod Q}
+       \big|\{g(d)+jd:d\in U_Q\}\big|.
+\]
+This is the fraction of the $(j,x)$ plane modulo $Q$ covered by the
+lines $x=g(d)+jd$. We use the average over the entire plane even
+when very few different integer indices $j$ occur.
+
+\begin{lemma}\label{center}
+Let $1\le A<n$ and $H\ge1$ be integers. Suppose all prime factors
+of $Q$ are at most $A$, and $D_Q(g)\le\delta$. If
+\begin{equation}\label{certificate}
+ \delta\left[H(1+Q/A)+\frac{H^2}{4}\left(\frac1A-\frac1n\right)\right]
+    < \pi(n)-\pi(A),
+\end{equation}
+then $F(n)\ge h_{\PP}(n)>H$.
+\end{lemma}
+\begin{proof}
+Put $z=(H+1)/2$. Choose $T,B$ independently and uniformly modulo $Q$.
+For every prime $p\in(A,n]$ let $b_p$ represent $g(p)+Tp+B$ in
+$[z-Q/2,z+Q/2)$, where $g(p)$ uses the residue of $p$.
+The Chinese remainder theorem supplies a single positive $m$ such
+that $m\equiv-b_p\pmod p$ for all these primes. An integer
+$x\in[1,H]$ represents $p$ after translation by $m$ precisely when
+$x=b_p+jp$ for some $j\in\Z$. Negative $j$ are essential to this count.
+
+For fixed $x$, such a $j$ belongs to the interval with endpoints
+$(x-z)/n$ and $(x-z)/A$, enlarged by $Q/(2A)$ at both ends.
+This deterministic list has size at most
+$1+Q/A+|x-z|(1/A-1/n)$. For any listed pair $(x,j)$ it is necessary that
+\[
+ x-B\in\{g(d)+(j+T)d:d\in U_Q\}\pmod Q .
+\]
+This event has probability $D_Q(g)$ since $(j+T,x-B)$ is uniform.
+A union bound, followed by $\sum_{x=1}^H |x-z|=\lfloor H^2/4\rfloor$,
+gives the left side of \eqref{certificate} as an upper bound on the
+expected number of covered integers. Some choice covers fewer integers
+than there are primes in $(A,n]$. These primes violate Hall's necessary
+condition for distinct representatives.
+\end{proof}
+
+\section{Prime powers and the omitted zero digit}
+Write $G(u)=u-u^2/2$ and let $G^a$ mean iteration. For a prime $q$ and
+an integer $a\ge1$ put
+\[
+ v=G^{a-1}(1-1/q),\qquad
+ \nu_{q,a}=G(v)+\frac{v^2}{2(q-1)},\qquad
+ \Delta(Q)=\prod_{q^a\parallel Q}\nu_{q,a}.
+\]
+Here and below $q^a\parallel Q$ means $q$ occurs to exponent exactly $a$.
+\begin{lemma}\label{digit}
+There exists a map $g$ with $D_Q(g)\le \Delta(Q)$.
+\end{lemma}
+\begin{proof}
+First construct a random map on \emph{all} residues modulo $q^a$.
+At depth zero use the unique map modulo one. At depth $a$, writing
+$d=x+qy$ with $0\le x<q$, use
+\[
+ g_a(x+qy)=x^2+t x+q\big(h_x+g_{a-1,x}(y)\big)\pmod {q^a}.
+\]
+Here $t$ is uniform modulo $q$ and each $h_x$ is uniform modulo
+$q^{a-1}$. The maps $g_{a-1,x}$ are copies of the previous construction.
+All choices in this description are independent.
+
+For each fixed integer $j$, let $z_a$ be the expected fraction occupied
+by $g_a(d)+jd$ over all inputs. We prove that it is independent of $j$.
+Given $t$, the low digits have fibers of size at most two, by the
+quadratic equation over $\mathbb F_q$. For each distinct pair $x,x'$
+the probability of a shared low digit is $1/q$. This also holds at $q=2$.
+The higher digits in each branch are a translate of the corresponding
+image at depth $a-1$. The carry from $x^2+(t+j)x$ is fixed given $t$ and
+$x$, and $h_x$ makes this translate uniform. For a double fiber the
+two translates are independent, so the expected fraction of their
+intersection is $z_{a-1}^2$. Thus, with $s=1-1/q$,
+\[
+ z_0=1,\qquad z_a=z_{a-1}-\frac{\binom q2}{q^2}z_{a-1}^2
+             =z_{a-1}-\frac{s}{2}z_{a-1}^2,\qquad s z_a=G^a(s).
+\]
+For unit inputs, omit $x=0$ at the root only. The resulting expectation is
+\[
+ s z_{a-1}-\frac{\binom{q-1}2}{q^2}z_{a-1}^2=\nu_{q,a}.
+\]
+Use independent maps on the prime powers and combine by the Chinese
+remainder theorem. For fixed $j$ the images form a Cartesian product.
+Averaging over the maps and $j$ proves the assertion.
+\end{proof}
+For instance $\nu_{q,1}=1/2+1/(2q)-1/q^2$ and
+$\nu_{q,2}\to3/8$. Using $d^2$ on the whole ring modulo $q^2$
+would miss the second saving. The independent higher digits allow
+two sets of asymptotic density $1/2$ to overlap in density $1/4$.
+Related constructions over residue rings appear in \cite{dhar}.
+
+\section{Allocating the modulus}
+Let $u_a=G^a(1)$ for $a\ge0$. Define
+\[
+ b_a=\log(u_{a-1}/u_a),\qquad \beta_a=b_a/b.
+\]
+Thus $\beta_1=1$, $\beta_2=\rho$. The numbers $b_a$ strictly decrease
+and $b_a\asymp 1/a$, since $1/u_{a+1}-1/u_a=1/(2-u_a)$.
+In particular $u_a\sim2/a$. Define the fractional maximum
+\begin{equation}\label{pack}
+ W(S)=\max\left\{\sum_{q,a} b_a w_{q,a}:
+    \sum_{q,a}(\log q-b_a/2)w_{q,a}\le S,\quad 0\le w_{q,a}\le1\right\}
+\end{equation}
+over primes $q$ and positive integers $a$. Let $W_k$ restrict to $a\le k$.
+For $Q=\prod_q q^{a_q}$ the integral selection of its first $a_q$ items
+at each $q$ has value $B(Q)=-\sum_{q\mid Q}\log u_{a_q}$ and cost
+$\log Q-B(Q)/2$. The subtraction reflects that the admissible length
+grows as the square root of the inverse density.
+
+\begin{theorem}\label{full}
+Write
+\[
+ U=\frac{L_0}{b\log L_0},\quad
+ J_*=\int_0^{1/2}t\,\dd t+\int_{1/2}^{t_*}(\log(2t)+1-t)\,\dd t,
+\]
+where $t_*>1$ is the unique root in that range of $\log(2t)+1-t=0$.
+Then $J_*>0$ and
+\begin{equation}\label{sharp}
+ \log\frac{h_{\PP}(n)}n\ \ge\
+ \frac{W(X)}{2}-\frac{L_0}{2}
+       +\left(\frac{J_*}{2}+o(1)\right)\frac{U}{\log U}.
+\end{equation}
+For each fixed $a\ge2$,
+\begin{equation}\label{layers}
+ W(X)-W_{a-1}(X)\sim
+        \frac{b}{\beta_a}\frac{X^{\beta_a}}{L_0^2}.
+\end{equation}
+\end{theorem}
+
+\subsection{The fractional maximum}
+The value per unit cost decreases with $\log q/b_a$.
+Only finitely many items have ratio of value to cost above any
+positive threshold. Thus taking items in decreasing ratio order up to
+budget $S$, with a fraction of the last one if needed, gives the maximum.
+Indeed for each price $\lambda>0$ the expression
+\[
+ \lambda S+\sum_{q,a}\big(b_a-\lambda(\log q-b_a/2)\big)_+,
+ \qquad t_+=\max(t,0),
+\]
+is an upper bound, attained at the ratio of the first item not fully
+taken. Ties can be ordered arbitrarily. This also applies to $W_k$.
+Write the threshold price as $\lambda=b/(\log y-c)$.
+The items with positive surplus have $q<y^{\beta_a}$, and those
+on the boundary have zero surplus. In particular
+\begin{equation}\label{dual}
+ W(S)=\lambda S+\lambda\sum_{a\ge1}\sum_{q\le y^{\beta_a}}
+                         \log(y^{\beta_a}/q).
+\end{equation}
+The same formula with $a\le k$ holds at the threshold for $W_k$.
+
+As $S\to\infty$ the threshold $y$ tends to infinity and $y\sim S$.
+Indeed only $O(\log y)$ levels can occur. The sum of costs at the
+first level is $\theta(y)-c\pi(y)\sim y$, with $\theta(y)=\sum_{q\le y}\log q$,
+and higher levels contribute $O(y^\rho\log y)$ by the prime number
+theorem. The total cost of boundary items is $O(\log^2 y)$.
+The same reasoning applies to each fixed truncation. It gives
+$W(S)\sim b S/\log S$. Moreover for $S'=S+O(\log S)$,
+\begin{equation}\label{price}
+ W(S')-W(S)=\frac{b}{\log S}(S'-S)+o(1),
+\end{equation}
+by bounding the change with the two threshold prices.
+
+To prove \eqref{layers}, compare the full and truncated price bounds.
+Evaluating both expressions at the full price gives a lower bound
+for the difference, and at the truncated price an upper bound.
+Both bounds are
+\[
+ \lambda\sum_{i\ge a} \sum_{q\le y^{\beta_i}}\log(y^{\beta_i}/q)
+       \sim \frac{b}{\beta_a}\frac{X^{\beta_a}}{L_0^2}.
+\]
+Indeed $\sum_{q\le z}\log(z/q)=\int_2^z\pi(t)\,\dd t/t\sim z/\log z$,
+and the terms $i>a$ before multiplication by $\lambda$ contribute
+$O(y^{\beta_{a+1}}\log^2 y)$. This proves \eqref{layers}.
+
+\subsection{Rounding and using a second digit construction}
+The following digit map is the case $s=1$ of Hickman and Wright~\cite[Proposition 4.3]{hw}, up to sign. See also Dhar~\cite[\S6, Claim 6.1]{dhar}. On $q$ base-$q$ digits use the map
+\[
+  g\Big(\sum_{i=0}^{q-1}x_iq^i\Big)=-\sum_{i=0}^{q-1}i x_iq^i
+                         \pmod {q^q}.
+\]
+For each $j$ choose $0\le i<q$ with $j\equiv i\pmod q$.
+Fixing the $i$ lower digits fixes $g(d)+jd$ modulo $q^{i+1}$, so
+the image has at most $q^{q-1}$ elements. This argument works on all inputs.
+
+At exponent $a\ge q$, use this map at the leaves after $a-q$ levels
+of the recursion in Lemma~\ref{digit}. Ignoring the unit restriction
+only enlarges images. With $s_q=1-1/q$, the expected density for
+every $j$ is at most
+\begin{equation}\label{hybrid}
+ s_q^{-1}G^{a-q}(s_q/q).
+\end{equation}
+Indeed, independent higher-digit translations give the same recursion
+starting at density at most $1/q$. The update is increasing on $[0,1]$.
+For unmodified prime powers we may use the full-input upper bound
+$s_q^{-1}u_a$ from the original recursion.
+
+We now choose where to make the substitution. Fix a sufficiently small
+$\epsilon>0$. Define
+\[
+ A_*(t)=\max\{1-t,t\},\qquad
+ D_\epsilon=\int_\epsilon^{t_*}(A_*(t)-1)\,\dd t,\qquad
+ S=X-(D_\epsilon+\epsilon)U^2 .
+\]
+Use the fractional maximum at $S$ and discard any fractional item.
+Write $Q_0=\prod q^{a_q}$ for this integer choice, with $a_q=0$ at
+missing primes. The order of the ratios guarantees that all required
+predecessors are present. Its value satisfies
+\[
+ W(S)-b\le B(Q_0)\le W(S),\qquad
+ \log Q_0\le S+B(Q_0)/2.
+\]
+At $S$ the threshold $y$ satisfies $y\sim X$. Uniformly for primes
+$q=tU$ with $\epsilon\le t\le t_*$ we have
+$a_q=(1+o(1))U$. In fact $a_q$ tends to infinity uniformly there,
+and
+$\beta_{a_q+1}\log y\le\log q\le\beta_{a_q}\log y$.
+Now use $\beta_a\sim1/(ba)$ and $\log q\sim\log L_0$.
+
+For precisely these primes replace $a_q$ by
+$a'_q=\max\{q,\lceil U-q\rceil\}=U A_*(t)+O(1)$ and use
+\eqref{hybrid}. Call the new modulus $Q$. By the prime number theorem,
+\[
+ \log Q-\log Q_0
+ =\sum_{\epsilon U\le q\le t_*U}(a'_q-a_q)\log q
+ =(D_\epsilon+o(1))U^2.
+\]
+Here and below the prime sums on the fixed rescaled interval are
+Riemann sums by partial summation, with weights $\log q/U$ or
+$\log U/U$. Use the product of \eqref{hybrid} and the unmodified
+full-input bounds as $\delta$. Independent local choices followed
+by averaging again give a map with $D_Q(g)\le\delta$.
+
+In the modified range the reciprocal of $G^{a'_q-q}(s_q/q)$ is
+$q+(a'_q-q)/2+O_\epsilon(1)$, since each reciprocal increment is
+$1/2+O(1/q)$. Thus the ratio of the old bound $s_q^{-1}u_{a_q}$ to
+the new one is $A_*(t)+t+o(1)$ uniformly. The sum of $\log s_q^{-1}$
+for $q\le 2y$ is $O(\log\log y)$ by partial summation. Consequently
+\[
+ -\log\delta=W(S)+\frac{U}{\log U}
+ \left(\int_\epsilon^{t_*}\log(A_*(t)+t)\,\dd t+o(1)\right).
+\]
+Here $|X-S|$ can exceed $\log X$. For the two threshold prices the
+dual bounds still give
+$\lambda_X(X-S)\le W(X)-W(S)\le\lambda_S(X-S)$, as $D_\epsilon+\epsilon>0$
+for small $\epsilon$ (direct integration gives
+$D_\epsilon=t_*^2/2-t_*+1/4+\epsilon^2/2$ and $t_*>2$).
+Both prices are asymptotic to $b/L_0$. This gives
+\[
+ W(S)-W(X)=-(D_\epsilon+\epsilon+o(1))\frac{U}{\log U},
+ \qquad \frac{bU\log U}{L_0}\longrightarrow1.
+\]
+The integrand $\log(A_*(t)+t)+1-A_*(t)$ equals $t$ up to $1/2$
+and $\log(2t)+1-t$ thereafter. This choice maximizes
+$\log(a+t)+1-a$ over real $a\ge t$. Beyond $t_*$ even the maximum
+is negative, so we keep the original recursion there.
+
+\subsection{Applying the certificate}
+Take $A=\lfloor n/2\rfloor$ and $H=\lfloor n/\sqrt{X\delta}\rfloor$.
+The prime factors of $Q$ are below $A$ for large $n$. We have
+$H/n\to\infty$ and
+\[
+ \log Q\le X+B(Q_0)/2-(\epsilon+o(1))U^2,\qquad
+ \log H=X+B(Q_0)/2+O_\epsilon(L_0+U/\log U).
+\]
+As $L_0=o(U^2)$, this gives $Q=o(H)$. Thus
+$\delta H(1+Q/A)=o(n/X)$, the quadratic term in \eqref{certificate}
+is asymptotic to $n/(4X)$, and the right side is asymptotic to $n/(2X)$.
+Lemma~\ref{center} applies. Taking a lower limit first in $n$ and then
+letting $\epsilon\downarrow0$ proves \eqref{sharp}. This finishes the
+proof of Theorem~\ref{full}.
+
+For Theorem~\ref{simple}, use $W_1(X)=b\,r(X)+O(1)$ and \eqref{layers}
+with $a=2$. To check \eqref{second}, let $y$ be the first-level
+threshold. Then $X=\theta(y)-c\pi(y)+O(\log y)$ and
+$r(X)=\pi(y)+O(1)$. The classical prime number theorem with remainder
+(e.g.\ \cite{jy}) gives $\theta(y)=y+O(y/\log^3 y)$ and
+$\pi(y)=y/\log y+y/\log^2 y+O(y/\log^3 y)$.
+Consequently $y=X+cX/L_0+O(X/L_0^2)$, proving the expansion.
+
+\section{Limits of the averaging argument}\label{barrier}
+Here we bound the size of the result obtainable by the stated
+sufficient condition. This places no upper bound on $h_{\PP}$ or $F$.
+
+\begin{prop}\label{limit}
+For every $g:U_Q\to\Z/Q\Z$ one has $D_Q(g)\ge1/\tau(Q)$, where $\tau$
+counts positive divisors. Suppose \eqref{certificate} holds with
+$\delta\ge D_Q(g)$ and $H\ge n$. Then
+\[
+ \log(H/n)\le cX/L_0+c(1+c)X/L_0^2+O(X/L_0^3).
+\]
+For squarefree $Q$ one has the stronger bound
+$\log(H/n)\le c\,r(X)+O(1)$. If also $Q\le n$, then
+$\log(H/n)\le cX/L_0+cX/L_0^2+O(X/L_0^3)$.
+\end{prop}
+\begin{proof}
+Count the incidences at $(j,x)$ of the lines defining $D_Q$.
+They total $Q\varphi(Q)$. Their second moment, summed over $(j,x)$,
+is at most $\sum_{d,e\in U_Q}\gcd(d-e,Q)=\tau(Q)\varphi(Q)^2$.
+Indeed a pair of lines agrees for at most $\gcd(d-e,Q)$ indices, and
+for fixed $d$ the sum over $e$ is
+$\sum_{h\mid Q}\varphi(h)\varphi(Q)/\varphi(h)$ by reduction of units
+modulo $h$. Cauchy--Schwarz gives the stated density bound.
+
+Put $K=H/n$, $T=\log\tau(Q)$. By \eqref{certificate} and
+$\pi(n)-\pi(A)\le n-A$, the quadratic and linear terms give respectively
+$K^2<4\tau(Q)$ and $KQ/n<\tau(Q)$.
+With $v=\log Q-T/2-X$ we get
+$\log K\le T/2+\min(\log 2,-v)$.
+Let $V$ denote \eqref{pack} with values
+$\log((a+1)/a)$ in place of $b_a$ throughout, including in the costs.
+Then $T\le V(X+v)\le V(X)+2\max(v,0)$, since each ratio of value to
+cost is at most two. Thus $\log K\le V(X)/2+\log 2$ for arbitrary $Q$.
+For squarefree $Q$ the argument works with $W_1$ in place of $V$,
+giving $\log K\le c\,r(X)+O(1)$. If also $Q\le n$, use the ordinary
+primorial index directly in $K^2<4\tau(Q)$.
+
+The values used in $V$ also decrease
+strictly, start at $b$, and have order $1/a$. The first-level price
+bound \eqref{dual}, applied to $V$ at the threshold for $W_1(X)$, gives
+\[
+ V(X)\le W_1(X)+O\big(X^{\log(3/2)/b}\log^2 X\big).
+\]
+Indeed the higher levels have $q\le y^{\log(3/2)/b}$ and there are
+$O(\log y)$ levels, with $y\sim X$. Now apply \eqref{second}.
+\end{proof}
+
+There is also a limitation when counting the actual union in expectation,
+without the union bound of Lemma~\ref{center}.
+\begin{prop}
+Take $2n\le Q\le H$ and a set $S\subset(n/2,n]$ of $s>0$ distinct
+integers coprime to $Q$. Assign arbitrary residues $g_d$ to them and
+choose $b_d$ by the rule of Lemma~\ref{center} with $g_d$ in place of
+$g(p)$. Let $\Gamma$ be the union in $[1,H]$ of the progressions
+$b_d+d\Z$. If $\E|\Gamma|<s$, then
+\[
+ (H/n)(Q/n)\ll\tau(Q).
+\]
+\end{prop}
+\begin{proof}
+For fixed $x$, let $Z$ count the progressions containing $x$ and
+$J_d$ the integers $j$ for which $x-jd$ lies in the prescribed window
+of $Q$ representatives. Each $J_d$ is an interval of size
+$\asymp R=Q/n$, and the events for its indices are disjoint for fixed
+$d$. Thus $\E Z\asymp s/n$. For distinct $d,e$ write $h=\gcd(d-e,Q)$.
+Simultaneous membership with indices $j,k$ requires
+\[
+ Td+B\equiv x-jd-g_d,\qquad Te+B\equiv x-ke-g_e\pmod Q .
+\]
+Subtracting modulo $h$ determines $k$ modulo $h$ given $j$, as $e$
+is a unit. There are $O(R^2/h+R)$ compatible pairs, each with
+probability at most $h/Q^2$. For fixed $d$,
+$\sum_{e\in S\setminus\{d\}}\gcd(d-e,Q)\le n\tau(Q)$ by expanding
+the gcd as a sum of $\varphi(l)$ over common divisors $l$ and
+counting at most $n/l$ other integers congruent to $d$ modulo $l$.
+It follows that
+\[
+ \E Z^2\ll s/n+s^2/n^2+s\tau(Q)/Q,\qquad
+ \E|\Gamma|\gg \frac{Hs}{n+s+n^2\tau(Q)/Q}
+\]
+by Cauchy--Schwarz and summation over $x$. If $\E|\Gamma|<s$, this gives
+$H\ll n+n^2\tau(Q)/Q$. For $H$ greater than a sufficiently large
+constant times $n$ we can absorb the first term. Otherwise $Q\le H$
+gives the conclusion directly.
+\end{proof}
+In particular when $Q\asymp H$ the same two leading terms bound
+$\log(H/n)$ under this expectation test. Indeed
+$K^2\ll\tau(Q)$ and $v\le O(1)$ with the notation of Proposition~\ref{limit}, so
+$2\log K\le V(X)+O(1)$. Exceptional choices of the two translations,
+and the uniform upper-bound question, are left open.
+
+\paragraph{Reproducibility and attribution.}
+The accompanying Python scripts use exact rational arithmetic for the
+finite checks. No asymptotic conclusion depends on computation.
+This research, the proof, the code and the internal checks were developed
+with OpenAI Codex (GPT-6), including separate agent runs. This manuscript
+is offered for external review.
+
+\begin{thebibliography}{9}\small
+\bibitem{ck} K. Chen and S. Korsky,
+\emph{Improved Bounds for Distinct Multiples in Intervals},
+\href{https://arxiv.org/abs/2607.26450v2}{arXiv:2607.26450v2} (2026).
+\bibitem{dhar} M. Dhar,
+\emph{The Kakeya Set Conjecture for $\Z/N\Z$ for general $N$},
+\href{https://arxiv.org/abs/2110.14889}{arXiv:2110.14889}.
+\bibitem{ep} P. Erd\H os and C. Pomerance,
+\emph{Matching the natural numbers up to $n$ with distinct multiples
+in another interval}, Indag. Math. (Proc.) \textbf{83} (1980), 147--161.
+\bibitem{gr} B. Green and I. Z. Ruzsa,
+\emph{On the arithmetic Kakeya conjecture of Katz and Tao},
+\href{https://arxiv.org/abs/1712.02108}{arXiv:1712.02108}.
+\bibitem{hw} J. Hickman and J. Wright,
+\emph{The Fourier restriction and Kakeya problems over rings of integers
+modulo $N$}, Discrete Analysis 2018:11,
+\href{https://arxiv.org/abs/1801.03176}{arXiv:1801.03176}.
+\bibitem{jy} D. R. Johnston and A. Yang,
+\emph{Some explicit estimates for the error term in the prime number theorem},
+\href{https://arxiv.org/abs/2204.01980}{arXiv:2204.01980}.
+\bibitem{shin} L. Shin,
+\href{https://github.com/La5u/erdos-711}{\emph{On a matching problem of Erd\H os and Pomerance}, manuscript
+and code}, Theorem 1 (2026).
+\bibitem{vd} W. van Doorn,
+\href{https://math.colgate.edu/~integers/aa7/aa7.pdf}{\emph{On the length
+of an interval that contains distinct multiples of the first $n$ positive
+integers}}, Integers \textbf{26} (2026), A7.
+\bibitem{tracker} \href{https://erdosproblemaday.com/problem/711}{Erd\H os
+Problem a Day, problem 711}, and the
+\href{https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml}{community database}, accessed 23 December 2026.
+\end{thebibliography}
+\end{document}

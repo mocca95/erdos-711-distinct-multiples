@@ -1,0 +1,33 @@
+   Q     maps           full          units
+   2        2            3/4            1/2
+   4       32          39/64            3/8
+   8    32768     8463/16384         39/128
+   3        3            2/3            5/9
+   9     2187          14/27          32/81
+   5        5            3/5          14/25
+   7        7            4/7          27/49
+  12       96          13/32           5/24
+  18     4374           7/18          16/81
+  20      160        117/320         21/100
+  30       30           3/10           7/45
+  36    69984         91/288           4/27
+Every slope passed for the full domain and the unit group.
+CRT translations checked: 21760, negative-index incidences: 48028
+High digit block q=2: 4 slopes tested
+High digit block q=3: 27 slopes tested
+High digit block q=5: 21 slopes tested
+ N    K (squarefree)      K (prime powers)    Q>n (powers)
+  64                17                     26    False
+ 128               532                    955     True
+  Witness N=256: first 43 primes, initial powers=(7, 5, 3, 2)
+ 256            256672                 501583     True
+ 512       15944844199            35511113001     True
+1024 8125917114005453705   18525357408347928348     True
+2048 49389675623861515563054914901923695 121289956055226766604485116177244002     True
+Exact root, exponent, range and coefficient checks passed.
+deleted per row=0, pivots=4, point-row-pivot triples=8, extra=0, distinct (p,t)=320, energy=28602
+deleted per row=0, pivots=20, point-row-pivot triples=58, extra=50, distinct (p,t)=2320, energy=41256
+deleted per row=0, pivots=1, point-row-pivot triples=4, extra=4, distinct (p,t)=160, energy=874
+deleted per row=1, pivots=4, point-row-pivot triples=8, extra=0, distinct (p,t)=312, energy=27906
+deleted per row=1, pivots=20, point-row-pivot triples=58, extra=50, distinct (p,t)=2311, energy=40316
+deleted per row=1, pivots=1, point-row-pivot triples=4, extra=4, distinct (p,t)=160, energy=860
