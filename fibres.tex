@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Tony Montero Canete},pdftitle={Comparing distinct multiples for primes and general moduli}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{ink}\sffamily ERD\H OS PROBLEM 711 \quad / \quad PARTIAL RESULT}\\[9pt]
+{\LARGE\bfseries Comparing distinct multiples for primes\\[3pt]
+and general moduli}\\[8pt]
+{\large Tony Montero Canete}\\[4pt]
+{\small 23 December 2026}
+\end{center}
+\begin{abstract}
+Let $1+\theta$ and $1+\Lambda$ be the upper growth exponents for
+the lengths of blocks guaranteeing distinct multiples of the primes
+up to $n$ and of all integers up to $n$, respectively.
+We improve the comparison between these exponents for
+$1/(9-\alpha)<\theta<(\sqrt{13}-3)/2$, where
+$\alpha=1.675130\ldots$ is the Katz--Tao projection exponent.
+For moduli with two large prime factors we control the sizes of
+the sets used in a projection estimate by the least degrees occurring
+on a positive proportion of incidences. For one large prime factor
+we take two consecutive divisor moments over the cofactors of a single size class
+of fibres.
+\end{abstract}
+
+\section{The comparison}
+Let $F(n)$ be the least $H$ such that every block of $H$ consecutive
+integers contains pairwise distinct integers $a_1,\ldots,a_n$ with
+$d\mid a_d$ for all $1\le d\le n$. Let $h_{\mathbb P}(n)$ denote the
+corresponding least length when only primes $d\le n$ are required.
+Write
+\[
+ \theta=\limsup_{n\to\infty}\frac{\log h_{\mathbb P}(n)}{\log n}-1,
+ \qquad
+ \Lambda=\limsup_{n\to\infty}\frac{\log F(n)}{\log n}-1.
+\]
+Then $0\le\theta\le\Lambda\le1/3$, using a prime in $(n/2,n]$ for the
+first inequality and Chen and Korsky~\cite[Theorem 1.1]{ck} for the last.
+The remaining question in Erd\H os problem 711 is whether $\Lambda=0$.
+
+Let $\alpha=1.675130\ldots$ be the largest real root of $z^3-4z+2=0$.
+Put $\rho=(\sqrt{13}-3)/2=0.302775\ldots$ and define
+\[
+ A(t)=\frac{1+(\alpha-1)t}{4},\qquad
+ B(t)=\frac{1}{b(t)+\sqrt{b(t)^2+7-14t-t^2}},\quad
+ b(t)=3-7t+4t^2.
+\]
+\begin{theorem}\label{main}
+If $0\le\theta\le\rho$, then
+\[
+ \Lambda\le\max\{A(\theta),B(\theta)\}.
+\]
+\end{theorem}
+
+Davis~\cite{davis} gives $\Lambda\le2\theta$.
+The earlier comparison in~\cite[Theorem 4]{moderate} gives
+$\Lambda\le\max\{\theta,\rho\}$, hence equality of the two exponents
+when $\theta\ge\rho$. Theorem~\ref{main} strictly improves the smaller
+of these two upper bounds whenever
+\[
+ \frac{1}{9-\alpha}<\theta<\rho .
+\]
+Indeed, $A(t)<2t$ above the left endpoint and $A(\rho)<\rho$.
+The function $B$ is strictly increasing on $[0,\rho]$ with
+$B(\rho)=\rho$. For $1/(9-\alpha)<t\le\rho/2$ one also has
+$B(t)\le B(\rho/2)<0.21<2t$.
+For example, $\theta=1/4$ would imply $\Lambda<0.292196$.
+The comparison does not imply equality at any new value of $\theta$.
+In fact $B(t)>t$ for $0\le t<\rho$, as seen in Section~\ref{one}.
+The unconditional upper exponent for $F$ remains $4/3$.
+
+\section{Reduction to one class of moduli}\label{setup}
+Fix
+\begin{equation}\label{params}
+ \max\{\theta,A(\theta),B(\theta)\}<\lambda<1/3,\qquad
+ \alpha<\beta<1.68,\qquad 4\lambda>1+(\beta-1)\theta .
+\end{equation}
+The choice of $\beta$ is possible by continuity. In particular
+$\lambda>1/4$. We set $L=\lceil n^\lambda\rceil$.
+
+\paragraph{Prime rows.}
+We recall the mixed incidence estimate of~\cite[Lemma 2]{moderate},
+which uses the projection method of Shin~\cite{shin} and
+Chen and Korsky~\cite{ck}. For each of $s$ distinct primes
+in $(Q,2Q]$ take a row of $L$ consecutive multiples in a common
+interval of diameter less than $Q^2$. Delete at most $\eta L$ points
+from each row, for a sufficiently small $\eta=\eta(\beta)>0$.
+Let $V$ be the retained union, $M=|V|$, and $b(u)$ the number of
+retained rows through $u$. If $a(u)$ counts the primes from any
+set of $r\ge1$ primes in $(Q,2Q]$ dividing $u$, then
+\begin{equation}\label{mixed}
+ L\sum_{u\in V} b(u)(a(u)-1)_+
+ \ll_\beta (rM)^{2-\beta}(rM+M^2)^{\beta-1},
+ \qquad v_+=\max\{v,0\}.
+\end{equation}
+When $L^3/s\to\infty$ the same lemma gives
+\begin{equation}\label{gain}
+ M\gg_\beta s\min\{L,(L^3/s)^{1/(1+\beta)}\}.
+\end{equation}
+We will use~\eqref{mixed} even when the primes counted by $a$
+occur in other families of rows.
+
+\paragraph{Blocks and quotients.}
+We use the partition and deletion tests of
+\cite[Section 4]{moderate}, following Shin~\cite[Section 3]{shin}.
+For clarity we specify the classes and the properties we need.
+In each band $R/2<d\le R$ with $R=n/2^j$ write
+\[
+ d=kp_1\cdots p_r,\qquad L<p_1\le\cdots\le p_r,
+\]
+where $k$ has all its prime factors at most $L$ and the $p_i$ list
+the other factors with multiplicity. We have $r\le3$. Split by $r$,
+by dyadic ranges $K\le k<2K$ and by scales
+$P_i<p_i\le2P_i$ with $P_i=2^{j_i}L$, $j_i\ge0$.
+Give each nonempty class a disjoint block $\mathcal B$ of
+$\lceil RL\rceil$ consecutive integers. The total length is
+$n^{1+\lambda+o(1)}$ or less. By periodicity modulo
+$\operatorname{lcm}(1,\ldots,n)$ we may take all blocks positive.
+
+For each $d$ choose a row of $L$ consecutive multiples in its block.
+Apply the deletion tests with budget $\eta L/4$ per row in total.
+Each retained point $x$ has at most $n^{o(1)}$ possible divisors
+$k'\le n$ supported on primes up to $L$, and at most
+$O_\eta(P_i/L)$ distinct prime divisors in $(P_i,2P_i]$.
+These estimates apply to all such divisors of $x$.
+Throughout the proof a \emph{full union} includes every multiple
+in the block, before any choice of rows or deletions.
+
+Suppose that, for arbitrarily large $n$, Hall's condition fails
+in a class. We obtain $D\ge1$ moduli with full union $U$ satisfying
+$|U|<D$. The cases $r=0,3$ are impossible since each retained point
+lies on at most $n^{o(1)}$ or $n^{1-3\lambda+o(1)}$ rows respectively,
+both $o(L)$. The case $r=1$, $P_1\le4L$ is immediate in the same way.
+For $r=2$, if $P_2\le4L$ the multiplicity is again $n^{o(1)}$.
+If $P_1\le8L$ and $P_2>4L$, group by $kp_1$.
+These groups overlap on retained points at most $n^{o(1)}$ times.
+After division by $kp_1$ the diameter is less than
+$4LP_2<P_2^2$. There are at most $2n/L$ rows per group.
+Thus $L^3/s\gg n^{4\lambda-1}$ in~\eqref{gain}, which gives a gain
+of a fixed power of $n$ over the number of rows. This also contradicts
+$|U|<D$.
+
+It remains to exclude $r=1$ with $P_1>4L$ and $r=2$ with both
+$P_i>8L$. In each case pass to a subsequence and use an exponent
+$b$ for a size $n^{b+o(1)}$. In particular write
+$K=n^{\kappa+o(1)}$ and $P_i=n^{h_i+o(1)}$, so
+$\kappa+\sum h_i\le1$. All subsequences below concern the assumed
+Hall obstructions.
+
+\paragraph{The prime matching bound on full unions.}
+Suppose a fibre consists of $s$ moduli $ap$ with fixed $a$ and
+distinct primes $P<p\le2P$, where $P=n^{h+o(1)}$.
+Dividing the multiples of $a$ in $\mathcal B$ by $a$ gives a block
+of length at least $\lfloor LP\rfloor$, since $R\ge ap>aP$.
+It contains at least $n^{\lambda-h\theta-o(1)}$ disjoint blocks of
+length $h_{\mathbb P}(2P)\le n^{h(1+\theta)+o(1)}$.
+Consequently the full union $W_a$ of the fibre satisfies
+\begin{equation}\label{prime}
+ |W_a|\ge s n^{\lambda-h\theta-o(1)}.
+\end{equation}
+Here $\lambda>\theta$ ensures a positive power. We never apply this
+argument after deleting points.
+
+\section{One large prime factor}\label{one}
+Write $P=P_1$, $h=h_1$ and let $s_k$ count the moduli $kp$ in a
+fibre. Take a dyadic range of $s_k$ accounting for at least
+$D n^{-o(1)}$ moduli. Let $\mathcal K$ be its set of cofactors.
+Pass to a subsequence on which $|\mathcal K|=N=n^{\nu+o(1)}$
+and $s_k=n^{\mu+o(1)}$ uniformly on $\mathcal K$.
+Thus $D=n^{\mu+\nu+o(1)}$ and $\nu\le\kappa$.
+
+We have $\mu\ge3\lambda$. Otherwise, after division by $k$, the
+diameter is less than $4LP<P^2$ and~\eqref{gain} gives a fixed
+power of $n$ over the number of rows in each fibre. The retained
+unions overlap at most $n^{o(1)}$ times by the smooth divisor test,
+a contradiction. On full unions,~\eqref{prime} gives
+\begin{equation}\label{firstsum}
+ \sum_{k\in\mathcal K}|W_k|\ge D n^{\lambda-h\theta-o(1)} .
+\end{equation}
+This excludes $\kappa=0$ by the trivial upper bound $N|U|$.
+
+Put $a=\lfloor(1+\lambda)/\kappa\rfloor$, a fixed positive integer
+defined from the limiting exponent. Let $T(x)$ count the members
+of $\mathcal K$ dividing $x$. For $m=a,a+1$ we have
+\begin{equation}\label{moment}
+ \sum_{x\in\mathcal B}T(x)^m
+ \le |\mathcal B|\sum_{k_1,\ldots,k_m\in\mathcal K}
+ \frac{1}{\operatorname{lcm}(k_1,\ldots,k_m)}+N^m
+ \le n^{1+\lambda+\nu-\kappa+o(1)}+n^{m\nu+o(1)} .
+\end{equation}
+Indeed, fix $k_1$. Each least common multiple $b$ is divisible
+by $k_1$, is at most $(2K)^m$ and occurs at most
+$\tau(b)^{m-1}=n^{o(1)}$ times, where $\tau$ is the ordinary divisor
+function. Summing $1/b$ over multiples of $k_1$ costs
+$n^{o(1)}/K$.
+
+By H\"older's inequality and~\eqref{firstsum},
+\[
+ D n^{\lambda-h\theta-o(1)}
+ \le\sum_{x\in U}T(x)
+ \le D^{1-1/m}\Big(\sum_{x\in\mathcal B}T(x)^m\Big)^{1/m}.
+\]
+Using~\eqref{moment}, $h\le1-\kappa$, $\nu\le\kappa$ and
+$\mu\ge3\lambda$ yields
+\[
+ m(\lambda-(1-\kappa)\theta)
+ \le\max\{1-2\lambda-\kappa,(m-1)\kappa-3\lambda\}.
+\]
+The first term attains the maximum at $m=a$, the second at $m=a+1$. Thus
+\begin{align*}
+ (a\theta+1)\kappa&\le1-2\lambda-a(\lambda-\theta),\\
+ (a-(a+1)\theta)\kappa&\ge3\lambda+(a+1)(\lambda-\theta).
+\end{align*}
+Both coefficients are positive. Eliminating $\kappa$ gives
+\begin{equation}\label{quadratic}
+ (\lambda-\theta)a^2+((3+\theta)\lambda-1)a+(4-2\theta)\lambda\le0.
+\end{equation}
+Keeping the integer $a$ would allow us to replace $B(\theta)$ in
+Theorem~\ref{main} by the smaller or equal bound
+\[
+ \sup_{a\in\mathbb Z_{\ge1}}
+ \frac{a(1+a\theta)}{a^2+(3+\theta)a+4-2\theta}.
+\]
+For the continuous bound, the discriminant of~\eqref{quadratic}
+must be nonnegative, giving
+\[
+ 1-2b(\theta)\lambda-(7-14\theta-\theta^2)\lambda^2\ge0 .
+\]
+The positive root is $B(\theta)$, contradicting~\eqref{params}.
+At $\lambda=\theta$ the polynomial equals $(1-3\theta-\theta^2)^2$,
+which also proves the comparison of $B(\theta)$ with $\theta$
+stated in Section 1. The displayed supremum is at least $\theta$ by
+taking $a\to\infty$, so the same proof applies with the discrete bound.
+
+\section{Two large prime factors}\label{two}
+Put $H=h_1+h_2$. In slot $i\in\{1,2\}$ let $j=3-i$.
+A fibre fixes $a=kp_i$ and allows $p_j$ to vary. The integer $a$
+determines $k$ and $p_i$ since $k$ has no prime factor above $L$.
+A fibre contains $s_{i,a}$ rows. In its quotient by $a$ the
+diameter is less than $4LP_j<P_j^2$. In particular
+$s_{i,a}\le2P_j\le2n/L$, so~\eqref{gain} gives a positive power
+of $n$ uniformly for every nonempty fibre and every nonempty
+subfamily with the permitted deletions.
+
+\subsection{Sizes and overlap}\label{sizes}
+An incidence is a row and a point retained on it by the initial tests.
+There are $\asymp DL$ incidences. For a collection of at least
+$DL n^{-o(1)}$ incidences, split into dyadic bins by the two sizes
+$s_{i,kp_i}$ and keep a bin with at least $DL n^{-o(1)}$ incidences.
+We may pass to subsequences so that in the bin
+\[
+ s_{i,kp_i}=n^{\mu_i+o(1)},\qquad z_i=h_j-\mu_i\ge0 .
+\]
+The number $N_i$ of represented fibres is $D n^{-\mu_i+o(1)}$.
+Indeed each supplies at most $s_{i,a}L$ incidences, and the original
+families of rows of distinct fibres in a slot are disjoint.
+
+Whenever $\kappa+h_i\le\lambda+h_j$, we claim
+\begin{equation}\label{z}
+ z_i\ge\lambda-2h_j\theta .
+\end{equation}
+Let $\omega_i(x)$ count represented $a$ dividing $x$.
+Over the entire block we have
+\begin{equation}\label{gcd}
+ \sum_{x\in\mathcal B}\omega_i(x)^2
+ \le |\mathcal B|\sum_{a,b}\frac{\gcd(a,b)}{ab}+N_i^2
+ \le N_i LP_j n^{o(1)} .
+\end{equation}
+Here $KP_i\le a,b<4KP_i$, and for each $a$ the sum of $\gcd(a,b)$
+over all positive $b\le4KP_i$ is at most
+$4KP_i\tau(a)$ by summing over divisors of $a$.
+Also $|\mathcal B|\ll LKP_iP_j$ and
+$N_i\le4KP_i\le LP_j n^{o(1)}$.
+Apply Cauchy--Schwarz to the full unions in these fibres.
+By~\eqref{prime},
+\[
+ D^2 n^{2\lambda-2h_j\theta-o(1)}
+ \le\Big(\sum_a |W_a|\Big)^2
+ \le |U|\sum_{x\in\mathcal B}\omega_i(x)^2
+ \le D^2 n^{\lambda+h_j-\mu_i+o(1)} .
+\]
+This proves~\eqref{z}.
+
+We check that the size hypothesis for~\eqref{z} holds in both slots.
+For this check use any bin as above, and take $h_i\le h_j$.
+The retained unions of the represented fibres of slot $i$ overlap
+at most $n^{h_i-\lambda+o(1)}$ times, by the tests on $k$ and $p_i$.
+Summing~\eqref{gain} over these fibres therefore gives
+\[
+ \min\{\lambda,(3\lambda-\mu_i)/(1+\beta)\}
+ \le h_i-\lambda .
+\]
+Since $h_i\le1/2<2\lambda$, it follows that
+\begin{equation}\label{range}
+ (4+\beta)\lambda\le H+\beta h_i-z_i\le(1+\beta/2)H.
+\end{equation}
+In particular $H>3\lambda$ since $\beta<2$, so
+$\kappa\le1-H<\lambda$ and~\eqref{z} applies in the smaller slot.
+Substituting it into~\eqref{range} and using $H\le1$ gives
+\[
+ h_i\ge\frac{(5+\beta)\lambda-1-2\theta}{\beta-2\theta}
+ >\frac{1-\lambda}{2}.
+\]
+For the last inequality, insert $4\lambda>1+(\beta-1)\theta$.
+It suffices that
+$2-\beta+(3\beta^2+7\beta-20)\theta-2(\beta-1)\theta^2>0$,
+which holds for $1.675<\beta<1.68$ and $0\le\theta\le1/3$.
+Thus $\kappa+h_j\le1-h_i<\lambda+h_i$ as well.
+These conditions on the scales hold independently of the bin.
+
+\subsection{Choosing the projection sets}
+For each initial incidence at $x$ define $b_i$ to be the number of
+initially retained rows through $x$ in its slot-$i$ fibre, and put
+$\gamma_i=\log b_i/\log n$. We use the least degrees that occur on
+a positive proportion of the incidences. More precisely, pass to
+a subsequence on which the proportion with $\gamma_i<q$ converges
+for every rational $q$ and each $i$. Let $g_i$ be the infimum of
+the rationals for which this limiting proportion is positive.
+Then $g_i\ge0$. For fixed $\eps>0$, all but $o(DL)$ incidences have
+$\gamma_i\ge g_i-\eps$ for both $i$. For each $i$ a positive
+proportion have $\gamma_i<g_i+\eps$.
+
+Mark the incidences satisfying both lower bounds. Discard rows with
+more than $\eta L/2$ unmarked initial incidences, and in the remaining
+rows keep only marked incidences. We discard $o(D)$ rows, and each
+remaining row has lost at most $\eta L$ points including the initial
+deletions. Let $V'_{i,a}$ be the new union within a fibre, of size
+$M'_{i,a}$. Each of its points was on at least $n^{g_i-\eps}$
+initial rows of that fibre. Counting the initial incidences gives
+\begin{equation}\label{trim}
+ M'_{i,a}\le s_{i,a}L n^{-g_i+\eps}.
+\end{equation}
+This step uses the initial degrees even when some of the rows
+contributing to them were subsequently discarded.
+We have $g_i<\lambda$ for both $i$. Indeed, some fibre in each slot
+retains at least half its rows. In such a fibre~\eqref{gain}
+gives $M'_{i,a}\ge s_{i,a}n^c$ for a fixed $c>0$ independent of
+$\eps$, so~\eqref{trim} gives $g_i\le\lambda-c+\eps$.
+We may take $\eps$ arbitrarily small.
+
+\subsection{Using primes from other fibres}
+Fix $i$ and take $0<\eps<\lambda-g_i$. Among the surviving incidences
+there are still $\gg_\eps DL$ with $\gamma_i<g_i+\eps$.
+Take a bin of these as in Section~\ref{sizes}, splitting also by the dyadic
+size of $M'_{j,kp_j}$. Write this size as $n^{\mu_j+\delta_j+o(1)}$.
+All the preceding bin counts hold since the number of additional bins
+is $O(\log n)$. From~\eqref{trim} and~\eqref{gcd} we obtain
+\begin{equation}\label{delta}
+ \delta_j\le\min\{\lambda-g_j+\eps,(\lambda+z_j)/2\}.
+\end{equation}
+Indeed, the sum of the $M'_{j,a}$ over represented fibres is
+$D n^{\delta_j+o(1)}$, and its square is bounded by the same
+Cauchy--Schwarz estimate as for the full unions.
+
+Discard from the bin points supporting fewer selected incidences
+than half the bin size divided by $|U|$. At least half the bin
+remains. Each remaining point supports $n^{\lambda-o(1)}$ or more
+selected incidences, with at most $n^{o(1)}$ possible $k$ and, for
+fixed $k,p_i$, at most $n^{g_i+\eps}$ such incidences.
+It follows that at least $n^{\lambda-g_i-\eps-o(1)}$ distinct
+slot-$i$ primes divide each of these points.
+
+By averaging, a represented slot-$j$ fibre with $a=kp_j$ supplies
+at least $n^{\mu_j+\lambda-o(1)}$ of the remaining incidences.
+Apply~\eqref{mixed} to its surviving rows divided by $a$, with
+the complete marked union $V'_{j,a}/a$ as the projection set.
+Use all primes in $(P_i,2P_i]$ as auxiliary primes. Division by $k$
+removes none of the slot-$i$ primes, and division by $p_j$ costs at
+most one. Excluding the row prime costs at most one more.
+Since $\lambda-g_i-\eps>0$, these losses are harmless.
+The left side of~\eqref{mixed} is at least
+$n^{\mu_j+3\lambda-g_i-\eps-o(1)}$.
+We use the selected incidences only for this lower bound.
+
+Write $m_j=\mu_j+\delta_j$. If $m_j\le h_i$, the right side
+of~\eqref{mixed} is at most $n^{h_i+m_j+o(1)}$. Hence
+\begin{equation}\label{small}
+ g_i+\eps\ge3\lambda-h_i-\delta_j
+ \ge2\lambda-h_i+g_j-\eps .
+\end{equation}
+If $m_j\ge h_i$, its exponent is at most
+$(2-\beta)h_i+\beta m_j$. Thus
+\begin{equation}\label{large}
+ g_i+\eps\ge3\lambda-h_i+(\beta-1)z_j-\beta\delta_j .
+\end{equation}
+We use this inequality twice. First, by~\eqref{delta} the right side
+is at least
+\[
+ 3\lambda-h_i+(\beta-1)z_j
+ -\beta\min\{\lambda-g_j+\eps,(\lambda+z_j)/2\}.
+\]
+As a function of $z_j$ on the real line this is minimized at
+$z_j=\lambda-2g_j+2\eps$, because the slopes on the two sides
+are $\beta/2-1<0$ and $\beta-1>0$. The minimum is
+$2\lambda-h_i+(2-\beta)(g_j-\eps)$.
+Second, use $z_j\ge\lambda-2h_i\theta$ from~\eqref{z} and the first
+bound in~\eqref{delta}. This gives
+\[
+ g_i+\eps\ge2\lambda-h_i+\beta(g_j-\eps)-2(\beta-1)h_i\theta .
+\]
+Combining both conclusions with~\eqref{small} and taking
+$\eps\downarrow0$ yields, for each $i$,
+\begin{align}
+ g_i&\ge2\lambda-h_i+(2-\beta)g_j,\label{first}\\
+ g_i&\ge2\lambda-h_i+g_j-(\beta-1)(2h_i\theta-g_j)_+.
+ \label{second}
+\end{align}
+The bin and the fibre may depend on $i$ and $\eps$. Only the
+original scales and the two numbers $g_i$ enter these conclusions.
+
+\subsection{Summation}
+Put $G=g_1+g_2$. Summing~\eqref{first} and using~\eqref{params}
+and $H\le1$ gives
+\[
+ G\ge\frac{4\lambda-H}{\beta-1}>H\theta .
+\]
+Consequently
+\[
+ (2h_1\theta-g_2)_++(2h_2\theta-g_1)_+\le H\theta .
+\]
+Indeed, if both terms are positive their sum is $2H\theta-G$.
+A single positive term with $h_i\le H/2$ is at most $H\theta$.
+For $h_i>H/2$ we have by~\eqref{first}
+$g_j\ge2\lambda-h_j>(h_i-h_j)/2\ge(h_i-h_j)\theta$,
+which gives the same bound. Summing~\eqref{second} now yields
+\[
+ 4\lambda\le H\bigl(1+(\beta-1)\theta\bigr)
+ \le1+(\beta-1)\theta ,
+\]
+contrary to~\eqref{params}.
+
+This excludes the last Hall obstruction. Hall's marriage theorem gives
+distinct representatives in each block, and disjointness of the blocks
+combines them. Thus $F(n)\le n^{1+\lambda+o(1)}$.
+Letting $\lambda$ decrease to $\max\{A(\theta),B(\theta)\}$ proves
+Theorem~\ref{main}.
+
+\paragraph{Scope and attribution.}
+The partition, the use of quotients and the overlap estimates follow
+Shin~\cite{shin}. The mixed incidence estimate and the full-block
+prime matching argument are from~\cite{moderate}.
+The changes here are two restricted moments in Section~\ref{one}
+and the choice of projection sets by incidence degrees in
+Section~\ref{two}. OpenAI Codex (GPT-6) assisted in developing and
+writing this argument. This draft awaits external mathematical review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ck} K. Chen and S. Korsky,
+\emph{Improved Bounds for Distinct Multiples in Intervals},
+\href{https://arxiv.org/abs/2607.26450v2}{arXiv:2607.26450v2} (2026).
+\bibitem{davis} C. Davis, \emph{Distinct multiples in every interval},
+\href{https://itsdavis.com/solved-conjectures/results/erdos-711-distinct-multiples/transfer/}{prime-to-general transfer} (2026).
+\bibitem{moderate} T. Montero Canete,
+\emph{Distinct multiples at moderate starting points},
+\href{https://github.com/mocca95/erdos-711-distinct-multiples/blob/cf839986d38d558093f2aea35325b552e43b1dc4/moderate.tex}{companion manuscript} (2026).
+\bibitem{shin} L. Shin,
+\emph{On a matching problem of Erd\H os and Pomerance},
+\href{https://github.com/La5u/erdos-711}{public manuscript} (2026).
+\end{thebibliography}
+\end{document}

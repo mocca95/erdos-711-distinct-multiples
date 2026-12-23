@@ -31,3 +31,15 @@ deleted per row=0, pivots=1, point-row-pivot triples=4, extra=4, distinct (p,t)=
 deleted per row=1, pivots=4, point-row-pivot triples=8, extra=0, distinct (p,t)=312, energy=27906
 deleted per row=1, pivots=20, point-row-pivot triples=58, extra=50, distinct (p,t)=2311, energy=40316
 deleted per row=1, pivots=1, point-row-pivot triples=4, extra=4, distinct (p,t)=160, energy=860
+Consecutive moment identities: 150 exact rational tests.
+LCM moments: 16 translated block checks.
+theta=1/4, best integer a=11, one-factor bound=165/641.
+theta=301/1000, best integer a=321, one-factor bound=31336341/104104019.
+Linear maps tested=361, total colliding slope pairs=684.
+Three-line example: p0=35100251, q0=29703257, u=2141115311, d=1457940400, labels=6, projection sizes=[2, 2, 2].
+cluster H=2, U=7, paths=63490, differences=10558, matched=52398, max dilation multiplicity=2.
+random  H=2, U=7, paths=27020, differences=8816, matched=24800, max dilation multiplicity=2.
+cluster H=3, U=5, paths=34466, differences=6712, matched=29760, max dilation multiplicity=2.
+random  H=3, U=5, paths=14668, differences=5500, matched=13722, max dilation multiplicity=2.
+cluster H=5, U=3, paths=12698, differences=3132, matched=11651, max dilation multiplicity=2.
+random  H=5, U=3, paths=5404, differences=2458, matched=5196, max dilation multiplicity=2.

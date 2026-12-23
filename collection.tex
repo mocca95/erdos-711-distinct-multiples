@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\entry}[4]{%
+  {\small\sffamily\bfseries\color{ink}#1\hspace{9pt}#2\hfill #3\par}
+  \vspace{4pt}#4\par\vspace{14pt}}
+\begin{document}
+{\color{ink}\small\sffamily ERD\H OS PROBLEM 711\hfill FOUR PARTIAL RESULTS}\par
+{\color{ink}\rule{\linewidth}{0.7pt}}\par\vspace{19pt}
+{\fontsize{26}{30}\selectfont\bfseries Distinct multiples\\in translated intervals\par}
+\vspace{10pt}
+{\large Tony Montero Canete}\hfill 23 December 2026\par
+\vspace{25pt}
+{\sffamily\bfseries\color{ink}The question}\par\vspace{5pt}
+Let $F(n)$ be the least $H$ such that every block of $H$ consecutive
+integers contains pairwise distinct integers $a_1,\ldots,a_n$ with
+$i\mid a_i$ for each $i$. Erd\H os and Pomerance asked whether
+$F(n)\le n^{1+o(1)}$. This question remains open. The four notes below
+give bounds and a necessary configuration at the current upper exponent.
+\par\vspace{23pt}
+{\small\sffamily\color{ink}CONTENTS\hfill PDF PAGES}\par
+{\color{ink}\rule{\linewidth}{0.45pt}}\par\vspace{9pt}
+\entry{01}{Distinct multiples at moderate starting points}{2--8}
+{For starts up to $\exp(n^{1/4})$, a mixed incidence count replaces
+the exponent $1.313093\ldots$ in Shin's bound by $1.300763\ldots$.
+The argument for two large prime factors also applies to arbitrary starts.}
+\entry{02}{Long intervals without distinct prime multiples}{9--15}
+{A centered construction and a recursion at prime powers refine the
+lower bound of Chen and Korsky. A finite test gives explicit intervals
+where the required representatives cannot be chosen.}
+\entry{03}{Comparing distinct multiples for primes and general moduli}{16--21}
+{Two consecutive divisor moments and a count of the incidences left
+after discarding low degrees sharpen the comparison between the prime
+and general growth exponents. This note uses Lemma 2 of the first note.}
+\entry{04}{Long sequences of projections from prime progressions}{22--28}
+{At upper exponent $4/3$, one collection of prime progressions must
+produce many families of paired lines. The final proposition explains
+why the order of quantifiers in a proposed projection test matters.}
+\vfill
+{\color{ink}\rule{\linewidth}{0.45pt}}\par\vspace{5pt}
+{\small The notes retain their own pagination and theorem numbering.
+OpenAI Codex (GPT-6) developed and drafted the arguments and code.
+Separate AI agents reviewed the proofs. External review is pending.\par
+\vspace{8pt}
+\sffamily\href{https://github.com/mocca95/erdos-711-distinct-multiples}{Source files and reproducible checks}
+\hfill\href{https://erdosproblemaday.com/problem/711}{Problem statement}}
+\end{document}

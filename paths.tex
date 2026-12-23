@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdfauthor={Tony Montero Canete},
+pdftitle={Long sequences of projections from prime progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{ink}\sffamily ERD\H OS PROBLEM 711 \quad / \quad PARTIAL RESULT}\\[9pt]
+{\LARGE\bfseries Long sequences of projections from prime progressions}\\[8pt]
+{\large Tony Montero Canete}\\[4pt]
+{\small 23 December 2026}
+\end{center}
+\begin{abstract}
+Suppose $L^{3+o(1)}$ progressions of length $L$ and distinct prime
+steps in one dyadic band of order $L^{3+o(1)}$ occupy at most as many points as there
+are progressions, in a common interval of diameter less than the
+square of a lower bound for the steps. We extract
+families of integer lines indexed by differences $d$. In each family
+the values at time $j$ have partners at distance $|jd|$ in the union.
+We obtain at most $L^{2+o(1)}\sqrt H$ values per time for $H$ consecutive
+times with $H\le L^{2/3}$. Allowing $o(H)$ omissions on each
+line gives at most $L^{2+o(1)}$ values per time up to $H\le L^{1-\eps}$.
+For fixed $H$, we show why exceptions in a conditional test
+for problem 711 should depend on the chosen progressions. Requiring
+exceptions to be fixed in advance recovers the full integer projection
+inequality at those times. No improvement of the unconditional exponent is claimed.
+\end{abstract}
+
+\section{Statement}
+Let $L$ tend to infinity through integers. Let $S$ consist of
+$s=L^{3+o(1)}$ distinct primes in $(Q,2Q]$, with $Q=L^{3+o(1)}$.
+Each $p\in S$ has a row
+\[
+ P_p=\{b_p+i p:0\le i<L\},\qquad b_p\in\Z .
+\]
+All indices in this paper are integers. Suppose that $V=\bigcup_p P_p$
+has size at most $s$ and diameter less than $Q^2$. The starting residues
+are arbitrary. Put $\alpha=1.675130\ldots$, the largest root of
+$z^3-4z+2=0$, and write $[H]=\{1,\ldots,H\}$.
+
+\begin{theorem}\label{main}
+Let $H=L^{\delta+o(1)}$ be a positive integer, $\delta\ge0$. In each
+case below there are a set $\cD$ of nonzero integers and nonempty
+families $\cF_d$ of lines $f(j)=x+jt$, with $x,t\in\Z$, such that
+\begin{equation}\label{mass}
+ \sum_{d\in\cD}|\cF_d|\ge L^{7-o(1)}/H^2,\qquad
+ |\cD|\le L^{4+o(1)}/H .
+\end{equation}
+One can require $|\cF_d|\ge L^{3-o(1)}/H$ for every $d\in\cD$ and
+\begin{equation}\label{many}
+ |\cD|\ge L^{-o(1)}
+ \max\{L^4/H^{3/2},\min(L^4/H,L^5/H^3)\}.
+\end{equation}
+Each family has an additional matching property. Each line in $\cF_d$
+has labels $p,q\in S$, $p\ne q$, and relatively prime positive
+integers $h,k\le L/H$ such that
+\begin{equation}\label{labels}
+ t=hp,\qquad t-d=kq,\qquad
+ f(j)\in P_p,\quad f(j)-jd\in P_q\quad(0\le j\le H).
+\end{equation}
+Within each family all $2|\cF_d|$ prime labels are distinct. In particular the slopes are distinct. For each of
+the following alternatives the families can be chosen with sets
+$A_{d,j}\subseteq V\cap(V+jd)$ for $j\in[H]$.
+\begin{itemize}
+\item For fixed $0\le\nu\le3/4$, if $\delta<1$ and $\delta\le1/(3/2-2\nu/3)$,
+then $f(j)\in A_{d,j}$ for every $f\in\cF_d$ and every $j\in[H]$,
+and $|A_{d,j}|\le L^{2+o(1)}H^{1/2+\nu}$.
+\item If $\delta<1$, one can take
+$|A_{d,j}|\le L^{2+o(1)}$ and have $f(j)\in A_{d,j}$ for all but
+$o(H)$ times on each line. The omitted times may depend on the line.
+\end{itemize}
+\end{theorem}
+
+For $\delta\le1/2$ the two bounds on $|\cD|$ agree up to a
+factor $L^{o(1)}$. For fixed $H$ each of
+$L^{4-o(1)}$ differences gives at least $L^{3-o(1)}$ lines with
+at most $L^{2+o(1)}$ values at each time.
+Cinna Davis~\cite{davis} gave a fixed-grid reduction with additional
+common-neighbor bounds, using random rotations. We use pairs of rows
+through one point, in the spirit of the affine counts in~\cite{hash}.
+The difference parameter records both progressions at every time.
+We give the application to problem 711 in Section~\ref{application}.
+
+\section{Counting paths}
+For $B\subset\Z$ finite let $m_{p,B}(a)$ count its elements in residue
+class $a$ modulo $p$. Whenever $\operatorname{diam} B<2Q^2$, we have
+\begin{equation}\label{second}
+ \sum_{p\in S}\sum_{a\bmod p}m_{p,B}(a)^2\le s|B|+2|B|^2
+\end{equation}
+for all large $L$. Indeed a nonzero difference has at most two prime
+factors in $S$. We use $m_p=m_{p,V}$ and $D(x)=\#\{p:x\in P_p\}$.
+
+Fix $\beta=7/4>\alpha$. The finite projection inequality of Katz and
+Tao~\cite[\S4]{kt}, in the rational formulation of Chen and
+Korsky~\cite[Proposition A.2]{ck}, supplies a fixed finite set
+$J$ of positive integers. For a finite family of integer lines with
+distinct slopes, its size is $\ll_\beta$ the $\beta$th power of the
+largest projection size at a time in $J$. To pass from the formulation
+with output $X-Y$ and inputs $X+rY$ for rational $r\ne-1$ and possibly
+$Y$, substitute $X=f(B_0+E_0)$ and $Y=f(B_0)$. Choose the positive integer
+$E_0$ to clear the denominators of the numbers $1/(1+r)$ and then $B_0$
+large enough that all $B_0+E_0/(1+r)$ are positive.
+
+For fixed $p$ count triples $(q,x,z)$ where $q\ne p$ belongs to $S$,
+$x\in P_p\cap P_q$, and $t=z-x$ is a nonzero multiple of $q$
+with $z,x+it\in P_q$ for all $i\in J$. Write $C_{p,c}$ for the
+count with $t\equiv c\pmod p$. The slope $t$ determines $q$, since
+$0<|t|<Q^2$, and the two rows meet at most once. Thus $t$ also
+determines $x,z$. Applying the projection inequality to $x+it$ gives
+\begin{equation}\label{moment}
+ C_{p,c}\ll_\beta\sum_{i\in J}m_p(b_p+ic)^\beta,\qquad
+ \sum_{p,c} C_{p,c}^{2/\beta}\ll_\beta s^2 .
+\end{equation}
+Here $p>\max J$ for large $L$ and we used~\eqref{second}.
+This is the prime-row argument of Shin~\cite{shin} and
+Chen--Korsky~\cite{ck}. As the $m_p$ are integers, summing the
+first estimate also gives $\sum C_{p,c}\ll_\beta s^2$.
+Each ordered pair of distinct rows through $x$ supplies $\gg_\beta L$
+choices of $t$ on the longer side of $x$ on the second row. Hence
+\begin{equation}\label{degrees}
+ \sum_x D(x)(D(x)-1)\ll_\beta s^2/L,\qquad
+ \sum_x D(x)^2\le L^{5+o(1)} .
+\end{equation}
+
+Choose $U=\lfloor L/(8H\max J)\rfloor$. A path consists of
+$(p,q,x,h,k)$ where $p\ne q$, $x$ is in the middle half of each
+row (indices in $[L/4,3L/4]$), and $1\le h,k\le U$ with $\gcd(h,k)=1$. Put
+\[
+ y=x+hp,\qquad z=x+kq,\qquad d=y-z,\qquad f(j)=x+jhp.
+\]
+We have $f(j),f(j)-jd\in V$ throughout $[H]$. Here $d\ne0$
+since $hp=kq$ would imply $pq\le hp<Q^2$. For fixed $d$ the
+slope $hp$ recovers $p,h$ and $kq=hp-d$ recovers $q,k$.
+Again $x$ is unique.
+
+Take $P=L^{o(1)}$ tending to infinity so that
+\[
+ L^3/P\le s\le L^3P,\qquad
+ \max_{1\le b\le 2Q^2}\tau(b)\le P,\qquad P\ge\log L ,
+\]
+where $\tau$ counts positive divisors. This is possible by the
+ordinary divisor bound since $Q=L^{3+o(1)}$. In the first case
+also require $P\ge H^{3/2-2\nu/3}/L$, possible by hypothesis.
+
+\begin{lemma}\label{exception}
+Let $B\subseteq V-V$ have size $r$. The number $M(B)$ of paths with
+$d\in B$ satisfies both bounds
+\begin{align}
+ M(B)&\ll_\beta P s^2/H + E r^{2-\beta},\label{pairs}\\
+ M(B)&\ll_\beta P s^2 r/(QH)+ E (Qr)^{(2-\beta)/2},
+ \qquad E=P H^{-\beta/2}s^\beta U^{\beta-1}.\label{sieve}
+\end{align}
+\end{lemma}
+\begin{proof}
+For fixed $p$ let $N_{p,c}$ count triples $(q,x,k)$ from the definition
+of a path, before choosing $h$, with $kq\equiv c\pmod p$.
+We use the full row to count many multiples of each short step.
+For every $1\le a\le H$ the choice $t=akq$ gives a triple
+$(q,x,x+t)$ counted by $C_{p,ac}$. Indeed $ak\max J\le L/8$.
+Given the latter triple, $ak$ is determined, leaving at most
+$\tau(ak)\le P$ choices of $a$. Thus for every $c'\bmod p$,
+\[
+ \sum_{a=1}^H N_{p,a^{-1}c'}\le P C_{p,c'} .
+\]
+Here $p>H$. Raising to the power $2/\beta>1$, summing over
+$p,c'$ and using~\eqref{moment} gives
+\begin{equation}\label{short}
+ \sum_{p,c}N_{p,c}\ll_\beta P s^2/H,\qquad
+ \sum_{p,c}N_{p,c}^{2/\beta}\ll_\beta P^{2/\beta}s^2/H ,
+\end{equation}
+where the first estimate uses the same argument with power one.
+Each triple counted by $N_{p,c}$ has at most
+$w_{p,c}=\min(U,m_{p,B}(-c))$ choices of $h$ giving $d\in B$.
+For $0\le v_{p,c}\le U$, H\"older with $a=2/(2-\beta)$ gives
+\[
+ \sum_{p,c}N_{p,c}v_{p,c}
+ \le\Big(\sum N_{p,c}^{2/\beta}\Big)^{\beta/2}
+     \Big(U^{a-2}\sum v_{p,c}^2\Big)^{1/a}
+ \ll_\beta E\Big(\sum v_{p,c}^2\Big)^{1/a}.
+\]
+Writing $u_+=\max(u,0)$, for~\eqref{pairs} take $v=(w-1)_+$. The constant part costs at most
+$\sum N_{p,c}$. The square sum of $v$ is at most $2r^2$, by counting
+only distinct ordered pairs in~\eqref{second}.
+
+For~\eqref{sieve} take $v_{p,c}=(w_{p,c}-r/p)_+$. The constant
+part costs at most $(r/Q)\sum N_{p,c}$. We give the short large
+sieve argument for the remaining sum. With
+$G(t)=\sum_{b\in B}\exp(2\pi i b t)$, orthogonality gives
+\[
+ \sum v_{p,c}^2\le\sum_{p,c}(m_{p,B}(c)-r/p)^2
+ =\sum_{p\in S}\frac1p\sum_{a=1}^{p-1}|G(a/p)|^2\ll Qr .
+\]
+Indeed the fractions are separated by at least $1/(4Q^2)$.
+On the interval $I$ of length $1/(8Q^2)$ centered at each such
+fraction $t$, one has
+$|G(t)|^2\le |I|^{-1}\int_I |G|^2+2\int_I|G G'|$.
+Sum over the disjoint intervals and use Cauchy--Schwarz,
+$\|G\|_2^2=r$ and $\|G'\|_2\le 2\pi Q^2\sqrt r$ on $[0,1]$,
+since $B\subset(-Q^2,Q^2)$.
+\end{proof}
+
+\section{Small projections}
+Take $R=P^{10}H^{1/2+2\nu/3}$ in the first case and $R=P^{10}$
+in the second. Put $W=\{v\in V:D(v)\ge L/R\}$ and
+\[
+ A(e)=(W\cap(V+e))\cup(V\cap(W+e)).
+\]
+For $B\subseteq V-V$ of size $r$, count the possible first endpoints
+in a row for each choice of a second endpoint and a difference.
+This gives
+\begin{align}
+ \frac{L}{R}\sum_{e\in B}|W\cap(V+e)|
+ &\le\sum_{p,c}m_p(c)m_{p,B}(b_p-c)
+ \ll s(sr+r^2)^{1/2} .\label{shift}
+\end{align}
+Indeed the two integers on the right determine the first endpoint
+by their sum. The last bound is Cauchy--Schwarz and~\eqref{second}.
+Replacing $B$ by $-B$ handles the second half of $A(e)$. Consequently
+for $T\ge1$ and a sufficiently large absolute $C$,
+\begin{equation}\label{tail}
+ \#\{e:|A(e)|>C s RT/L\}\ll s/T^2 .
+\end{equation}
+To see this take $B$ to be the exceptional set in~\eqref{shift},
+use both signs, square and absorb the $r^2$ term.
+
+We next ensure that sufficiently many paths have first endpoints
+in $A(jd)$. We discard rows with more
+than $100L/R$ indices outside $W$. Their number is at most $s/100$,
+since $\sum_{v\notin W}D(v)\le sL/R$. We discard as centers the
+points with $D(x)>LP^3$. By~\eqref{degrees} this removes
+$O_\beta((sL+s^2/L)/(LP^3))=o(sL)$ incidences. At least a constant
+multiple of $sL$ middle-half incidences remain. Cauchy--Schwarz on
+at most $s$ centers supplies $\gg sL^2$ ordered pairs of distinct
+rows, and hence $\gg sL^2U^2$ paths. Indeed fewer than
+$U^2\sum_{a\ge2}a^{-2}<0.65U^2$ pairs $h,k$ have a common factor
+larger than one.
+
+On a retained row let $B_p$ be its set of indices outside $W$ and
+$m=|B_p|\le100L/R$. For the index $i$ of a center set
+$F_p(i,j)=\#\{1\le h\le U:i+jh\in B_p\}$. Then
+\begin{equation}\label{bad}
+ \sum_{0\le i<L}\sum_{j=1}^H F_p(i,j)^2\le U(mH+m^2P).
+\end{equation}
+Equal choices of $h$ cost at most $UmH$. For distinct bad indices
+$a,b$ we have $a-b=j(h-h')$, so there are at most $P$ choices of
+$j$. For each one, $h$ determines $i,h'$.
+
+At a center $x$ the number of paths for which both endpoints at time
+$j$ lie outside $W$ is at most the square of the sum of $F_p(i,j)$
+over the retained rows through $x$, using the corresponding indices.
+By Cauchy--Schwarz this is at most $LP^3$ times the sum of squares.
+Summing~\eqref{bad} over rows, the number of such path-time pairs
+divided by $sL^2U^2$ is
+\[
+ \ll_\beta P^3\left(\frac{H^2}{LR}+\frac{HP}{R^2}\right).
+\]
+In the first case this is $o(1)$, since $H^{3/2-2\nu/3}\le LP$.
+Discard every
+path with even one such time. In the second case the ratio is
+$o(H/P)$, so we discard paths with more than $H/P$ such times.
+In both cases $\gg sL^2U^2$ paths remain.
+
+Now call $j$ exceptional for $d\ne0$ if $e=jd$ belongs to the set
+in~\eqref{tail}. Each such $e$ lies in $V-V$ and is nonzero. Hence
+there are at most $\tau(|e|)\le P$ pairs $(j,d)$ giving that $e$,
+since $j$ is a positive divisor. There are $O(sP/T^2)$ exceptional
+pairs altogether. In the first case take $T=P^6 H^{\nu/3}$ and exclude
+the $O(sP^{-11}/H^{2\nu/3})$ differences with any exceptional time.
+In the second case use $T=1$ and exclude only those $d$
+with more than $H/P$ exceptional times, giving $O(sP^2/H)$ exclusions.
+By~\eqref{pairs} the number of paths removed by excluding $r$
+differences, divided by $sL^2U^2$, is at most
+\[
+ O\left(P^2\frac{H}{L}
+ +P^{7/4}\left(\frac{H^{3/2}r}{L^4}\right)^{1/4}\right).
+\]
+In the first case $H^{3/2}r/L^4\ll P^{-10}H^{3/2-2\nu/3}/L
+\le P^{-9}$. In the second it is $\ll P^3H^{1/2}/L$.
+Both error estimates tend to zero.
+Set $A_{d,j}=A(jd)$ at the nonexceptional times
+and $A_{d,j}=\varnothing$ otherwise. We have the claimed projection
+bounds, with at most $2H/P$ missing times in the second case.
+
+\paragraph{A matching of prime labels.}
+Discard triples with $N_{p,c}>P^{35}$. Before choosing $h$ their
+number is $O(P^{-5}P^{8/7}s^2/H)$ by~\eqref{short}, since
+$2/\beta=8/7$. Multiplying by $U$ gives $o(sL^2U^2)$ paths.
+Discard also the analogous triples with $p,q$ and $h,k$ interchanged.
+At fixed $p,d$, the residue of $kq$ is $-d\bmod p$ and each triple
+determines $h$. Thus at fixed $d$ the remaining paths have multiplicity
+at most $P^{35}$ in either prime label separately.
+
+The remaining paths give lines by the injectivity at fixed $d$.
+There are at most $4QU$ choices of $d$ since $0<|d|\le2QU$.
+Discard differences giving fewer than $c sL^2U/Q$ lines for a
+sufficiently small constant $c>0$. This removes at most half the
+paths. Within each surviving difference, greedily select a matching
+on $S$, using one edge per path. After choosing $(p,q)$ remove
+every path using either prime in either position. Each selection
+removes at most $4P^{35}$ paths including itself.
+This proves~\eqref{mass}, \eqref{labels} and the lower bound for
+each family. To estimate the number of differences use the counts
+\emph{before} this last matching step. Apply Lemma~\ref{exception} to the remaining set $\cD$ of
+size $r$. Since $M(\cD)\gg sL^2U^2$ and $H/L$ decays by a power,
+the preceding estimate gives $r\ge L^{4-o(1)}/H^{3/2}$.
+Dividing~\eqref{sieve} by $sL^2U^2$ also gives
+\[
+ 1\le L^{o(1)}\left[\frac{Hr}{L^4}
+ +\left(\frac{H^{3/2}\sqrt{Qr}}{L^4}\right)^{2-\beta}\right].
+\]
+As $Q=L^{3+o(1)}$, the larger of the two terms gives the second
+bound in~\eqref{many}. This proves Theorem~\ref{main}.
+
+\section{Application to distinct multiples}\label{application}
+Let $F(n)$ denote the least $M$ such that every block of $M$
+consecutive integers contains distinct representatives divisible
+respectively by $1,\ldots,n$. Define $h_{\mathbb P}(n)$ by requiring
+representatives only for the primes up to $n$.
+
+A bound $|\cF|\ll \max_{j\in[H]}|\{f(j):f\in\cF\}|^\sigma$
+for all integer lines of distinct slopes at some fixed $H$ with
+$1\le\sigma<3/2$ would suffice even without Theorem~\ref{main}.
+Indeed, choose a row of $H$ multiples per modulus in each block
+of length $Hn$. For any $s$ moduli the inequality gives
+$\gg s^{1/\sigma}$ distinct points per block. Concatenating
+$O(n^{1-1/\sigma})$ blocks and applying Hall gives
+$F(n)\ll n^{2-1/\sigma}$, as in the method of
+Chen--Korsky~\cite[Appendix A]{ck}. Here is a restricted test
+that uses the paired lines and can allow a growing number of times.
+
+\begin{corollary}\label{test}
+Fix $0\le\delta<2/3$ and $1\le\sigma<(3-\delta)/(2+\delta/2)$.
+When $\delta>0$ put $H=\lceil L^\delta\rceil$, and when $\delta=0$
+choose a fixed integer $H\ge2$. Fix $0<2\eta<1-\delta$.
+For $L^{3-\eta}\le Q\le L^{3+\eta}$, choose a row of length $L$
+for each of a set of primes in $(Q,2Q]$, all in a common interval
+of diameter at most $2QL$. No bound on their union is imposed.
+Suppose the following test holds uniformly for all such choices.
+Except for at most $L^{4-3\delta/2-\eta}$ nonzero integers $d$
+depending on the chosen rows, every family of at least
+$L^{3-\delta-\eta}$ integer lines satisfying~\eqref{labels} for
+that $d$, with $1\le h,k\le L/H$, $\gcd(h,k)=1$, and all
+$2|\cF|$ prime labels distinct, obeys
+\[
+ |\cF|\ll L^{o(1)}
+ \max_{j\in[H]}|\{f(j): f\in\cF\}|^\sigma .
+\]
+Then there is $\eps>0$ such that $F(n)\ll n^{4/3-\eps}$.
+\end{corollary}
+\begin{proof}
+By the prime comparison of Shin~\cite[Theorem 3]{shin}
+(see also~\cite[Theorem 4]{moderate}), it suffices to show
+$\limsup\log h_{\mathbb P}(n)/\log n<4/3$. Otherwise, along a
+sequence there are integers $L=n^{1/3+o(1)}$ with
+$h_{\mathbb P}(n)>10nL$. Give the primes at most $4L$ disjoint
+blocks of length $4L$ each. Split the remaining primes into
+$(Q,2Q]$ for $Q=4L\cdot2^i$, $i\ge0$, stopping at $n$.
+Allocate $\lceil 2QL\rceil$ consecutive integers to each band,
+using disjoint blocks throughout. The geometric sum and $L=o(n)$
+give total length at most $10nL$ for large $n$.
+
+In a block of $10nL$ consecutive integers with no matching, at
+least one band must fail even when each prime keeps only its first
+$L$ multiples in its allocated block. Hall's theorem gives a
+subfamily of $s$ rows whose union $V$ has $|V|<s$. Its diameter is
+less than $2QL<Q^2$. The first bound in~\eqref{degrees} used only
+$|V|\le s$, the diameter condition and $Q>\max J$. Since
+$\sum D(x)^2\ge(sL)^2/|V|$, it gives $s\gg L^3$.
+Now $s\le2Q\le2n$ implies $s,Q=L^{3+o(1)}$.
+Theorem~\ref{main} with $\nu=0$ gives at least
+$L^{4-3\delta/2-o(1)}$ differences and at least
+$L^{3-\delta-o(1)}$ lines per family. Taking a nonexceptional
+difference gives
+$L^{3-\delta-o(1)}\le L^{(2+\delta/2)\sigma+o(1)}$, a contradiction.
+\end{proof}
+
+The projection hypothesis remains unproved. Increasing $H$ in
+Theorem~\ref{main} costs a factor $H$ in the number of lines
+guaranteed for one difference. The long sequences retain the
+additional restriction that both endpoints belong to the same $V$.
+For a family of the minimum guaranteed size, the complete projection
+bound saves a power over the number of lines only if
+$\delta<1/(3/2+\nu)$.
+
+\section{Why simultaneous differences matter}
+\begin{prop}
+Fix $H\ge2$, $0<\eta<1/2$ and $\sigma\ge1$.
+For $\delta=0$ modify the test in Corollary~\ref{test} by requiring
+that for each $L,Q$ the exceptional set of at most $L^{4-\eta}$
+differences be chosen \emph{before the rows}, uniformly over all
+choices of rows. This modified test is equivalent to
+\begin{equation}\label{ordinary}
+ |\mathcal{G}|\le\max_{1\le j\le H}|\{g(j):g\in\mathcal{G}\}|^\sigma
+\end{equation}
+for every finite family $\mathcal{G}$ of integer lines of distinct slopes.
+In the forward implication it suffices to test $Q=L^3$ and even
+to restrict to $0.4QL/H<d<0.8QL/H$, $0.2L/H<h,k\le0.7L/H$.
+\end{prop}
+\begin{proof}
+The converse follows from distinct slopes. For the forward direction,
+start with $m=|\mathcal{G}|\ge2$ and write $M$ for the largest projection
+size. Consider all ordered $N$-tuples of these lines as vector-valued
+lines $X+jT$ in $\Z^N$. They have $m^N$ distinct slope vectors
+and at most $M^N$ values at each time. Take a prime
+$2m^N<\ell<4m^N$ by Bertrand's postulate. Once $N$ is large,
+all slope vectors stay distinct modulo $\ell$, since the original
+scalar slopes form a fixed finite set.
+
+Apply a uniformly chosen linear functional on $\mathbb{F}_\ell^N$
+to both $X$ and $T$ modulo $\ell$. The expected number of colliding
+unordered slope pairs is $\binom{m^N}{2}/\ell<m^N/4$.
+Fix a choice with at most this many collisions and delete one member
+of each colliding pair. Lift the remaining centers and slopes to
+$x,t\in[0,\ell)\cap\Z$. At each time $1\le j\le H$, $x+jt$ has
+at most $(j+1)M^N$ values, since each residue has at most $j+1$
+possible lifts in $[0,(j+1)\ell)$.
+
+Set $L=\lceil(10\ell)^{1/3}\rceil$, $Q=L^3$, $Y=L/H$.
+For each surviving $t$, independently range four primes over
+\begin{align*}
+ 1.3Q<p\le1.4Q,\qquad &1.1Q<q\le1.2Q,\\
+ 0.6Y<h\le0.7Y,\qquad &0.2Y<k\le0.3Y.
+\end{align*}
+Form $u=hp-t$, $d=hp-kq$. Then
+$0<u\le QY$ and $0.4QY<d<0.8QY$.
+At fixed $t$, the pair $(u,d)$ recovers the quadruple by unique
+factorization of $t+u$ and $t+u-d$, since $Y<Q$.
+The prime number theorem gives $\gg_H (QY)^2/(\log Q)^4$
+pairs. Any exceptional set of at most $L^{4-\eta}$ differences
+fixed before the rows removes $O(QY L^{4-\eta})$ of them,
+a vanishing fraction. Averaging over the $O((QY)^2)$ possible
+pairs now gives a common $u,d$ with nonexceptional $d$ working for
+$\gg_H m^N/(\log Q)^4$ slopes.
+
+Use the lines $x+jhp=x+j(t+u)$. The labels $p$ are distinct,
+since a repeated $p$ would divide a nonzero difference of two
+$t$ of absolute value less than $\ell<Q$. The same applies to $q$
+using $t+u-d$, and the two prime ranges are disjoint.
+The two rows start at $x$ and have steps $p,q$, respectively.
+They fit inside $[0,2QL]$ and satisfy~\eqref{labels}, since
+$Hh,Hk<L$ and $h,k$ are distinct primes.
+
+As $Q\asymp m^N$, the family exceeds $L^{3-\eta}$ in size for
+all large $N$. The translation by $ju$ has preserved the projection
+counts. The assumed estimate for this difference gives
+\[
+ m^N/(\log Q)^4\ll L^{o(1)}\big((H+1)M^N\big)^\sigma .
+\]
+Taking $N$th roots yields~\eqref{ordinary}, since $\log L=O(N)$
+for fixed $\mathcal{G}$.
+\end{proof}
+For instance $0,j-1,3-j$ have distinct slopes and only two
+values at each of $j=1,2,3$. Thus for $H=3$ no $\sigma<3/2$
+can pass the test with exceptions chosen before the rows.
+In the encoding just proved, the rows depend on $u,d$. It does
+not give a contradiction when the exceptional set is allowed to
+depend on the rows, as in Corollary~\ref{test}.
+
+OpenAI Codex (GPT-6) assisted in developing and writing this argument.
+This draft awaits external mathematical review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ck} K. Chen and S. Korsky,
+\emph{Improved Bounds for Distinct Multiples in Intervals},
+\href{https://arxiv.org/abs/2607.26450v2}{arXiv:2607.26450v2} (2026).
+\bibitem{davis} Cinna Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1367}{Erd\H os--Pomerance problem 711(i)},
+research notes on prime matching, 11--12 December 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/15129f93d4ea4b57007211a468080959b6300f03/research/erdos-711-distinct-multiples/SLICE.md}{simultaneous projection test}.
+\bibitem{hash} Cinna Davis,
+\href{https://itsdavis.com/solved-conjectures/results/modular-linear-hashing/proof/}{A power saving for modular linear hashing in small prime universes},
+\S2.1, \href{https://itsdavis.com/}{Solved conjectures} (2026).
+\bibitem{kt} N. H. Katz and T. Tao,
+\emph{New bounds for Kakeya problems},
+J. Anal. Math. \textbf{87} (2002), 231--263,
+\href{https://arxiv.org/abs/math/0102135}{arXiv:math/0102135}.
+\bibitem{moderate} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-711-distinct-multiples/blob/cf839986d38d558093f2aea35325b552e43b1dc4/moderate.tex}{Distinct multiples at moderate starting points},
+companion manuscript (2026).
+\bibitem{shin} L. Shin,
+\emph{On a matching problem of Erd\H os and Pomerance},
+\href{https://github.com/La5u/erdos-711}{public manuscript} (2026).
+\end{thebibliography}
+\end{document}

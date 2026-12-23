@@ -40,8 +40,59 @@ Ejecutar «make check» y comparar con [checks.txt](checks.txt). [El README](REA
 
 Dos agentes independientes de Codex (GPT-6) recibieron los manuscritos para buscar contraejemplos sin recibir el dictamen de sus autores. En el lema mixto, si T era disjunto de S, la notación de Vinogradov podía obligar a acotar el valor absoluto de una suma negativa. Se corrigió el factor a−1 a su parte positiva y se añadió una prueba con conjuntos disjuntos. El revisor comprobó el cambio y la nueva sección de transferencia. En la otra nota se precisaron los precios en la comparación de presupuestos, la atribución del mapa de dígitos y el argumento para Q > H. La tabla de doce certificados se recalculó de forma independiente. La remisión del README se corrigió a la sección 4.2. No quedan objeciones internas abiertas. Esta revisión no equivale a arbitraje externo ni certifica prioridad.
 
-## Bloqueo y próximo paso
+## Punto de partida tras los dos primeros manuscritos
 
 El enunciado completo continúa abierto. Para un solo primo grande no hay un segundo factor del que obtener pivotes adicionales. En el caso extremo de primos de la misma escala con residuos iniciales arbitrarios, el lema mixto vuelve al umbral L³ del recuento conocido. El promedio modular de la otra nota queda limitado por la función número de divisores, que solo proporciona un factor subpolinómico. Ninguno de estos límites excluye otros argumentos.
 
 El siguiente paso concreto es estudiar las colisiones de las clases t mod p en el lema 2 de la nota superior cuando el conjunto de filas coincide con el de pivotes. Para obtener una mejora uniforme se necesitaría una pérdida de potencia en el recuento simultáneo de (p,t) o una idea que evite ese recuento. La prioridad es decidir si la proximidad a la igualdad para varias pendientes racionales obliga a que las progresiones tengan más puntos distintos que filas.
+
+## Continuación del 23 de diciembre
+
+La [primera versión pública](https://github.com/mocca95/erdos-711-distinct-multiples/tree/cf839986d38d558093f2aea35325b552e43b1dc4) comprendía los dos primeros manuscritos. La [recopilación de los cuatro trabajos](output/pdf/erdos-711.pdf) añade las notas sobre la comparación de exponentes y las proyecciones largas.
+
+Se retoma el caso de filas primas con residuos libres. En la escala crítica escribimos L para la longitud y suponemos que tanto la cantidad de primos como el tamaño del conjunto de puntos son de orden L^(3+o(1)) en un intervalo de tamaño L^(4+o(1)). Para las parejas de filas p,q por Y se toman X=Y+h p y Z=Y+k q. En total hay L^(7+o(1)) caminos. Fijada d=X−Z, la pendiente h p recupera p, q y por tanto Y. En cada tiempo entero fijo j distinto de cero la proyección Y+j h p está en la intersección del conjunto con su trasladado en j d. El descarte de diferencias excepcionales combina la proyección de Katz y Tao con la estimación de colisiones modulares sugerida en la [discusión del problema](https://github.com/1337isnot1337/solved-conjectures/issues/1367).
+
+El objetivo intermedio inicial era forzar L^(3+o(1)) pendientes frente a L^(2+o(1)) valores en cada proyección. La razón 3/2 aún queda por debajo de 1,67513. Alargar el conjunto de tiempos hasta H reduciendo los pasos en H pierde H² caminos y solo ahorra H diferencias posibles. Falta aprovechar que las distintas intersecciones proceden todas del mismo conjunto o bien cambiar de método.
+
+### Avance en la transferencia
+
+[Manuscrito 3, comparación de exponentes](output/pdf/fibres.pdf) · [Fuente](fibres.tex).
+
+El parámetro θ mide el exceso sobre 1 del exponente superior de la longitud para primos. Λ denota el exceso correspondiente a todos los módulos. Para θ entre 0 y ρ=(√13−3)/2, el nuevo límite para Λ es el máximo de
+
+- A(θ) = (1+(α−1)θ)/4, con α la raíz mayor de x³−4x+2.
+- El supremo sobre enteros a≥1 de a(1+aθ)/(a²+(3+θ)a+4−2θ).
+
+El teorema también da una fórmula continua más sencilla. La comparación mejora estrictamente el mínimo entre 2θ y ρ cuando 1/(9−α)<θ<ρ. Si θ=1/4, la cota anterior era 0,302775… y ahora se obtiene Λ≤0,2921956795. El valor de θ no se conoce. No se amplía aquí la región demostrada de igualdad de los exponentes.
+
+En el caso de un solo primo grande se eligen cofactores de un mismo rango de cardinalidad de fibra. Se aprovecha primero un divisor fijo en la suma de recíprocos de mínimos comunes múltiplos. El orden a+1 del momento conserva la pérdida de redondeo, aunque sea mayor que el término principal. Al combinarlo con el orden a se elimina el tamaño de los cofactores. El asesor que revisó el primer cálculo observó la oportunidad de emplear ambos órdenes. Se revisó de nuevo la demostración tras incorporarlos.
+
+Para dos primos grandes, al elegir el grado mínimo que aparece en una proporción positiva de las incidencias, se pueden podar a la vez ambas familias de proyecciones. Los mínimos pueden venir de puntos distintos. La estimación de solapamiento usa desde el principio las fibras completas con divisor fijo k p y una suma de máximos comunes divisores. Intentar dividir por el cofactor suave k antes de esta estimación perdía una potencia en los puntos descartados.
+
+### Avance en el caso primo
+
+[Manuscrito 4, familias de rectas](output/pdf/paths.pdf) · [Fuente](paths.tex). Antecedentes directos en [Chen y Korsky, apéndice A](https://arxiv.org/abs/2607.26450v2), [Shin](https://github.com/La5u/erdos-711), [Davis, anuncio de la extracción para tiempos fijos](https://github.com/1337isnot1337/solved-conjectures/issues/1367) y su [estimación modular](https://itsdavis.com/solved-conjectures/results/modular-linear-hashing/proof/). La comparación con la extracción de Davis se basa en su anuncio público. No se pudo cotejar íntegramente el archivo SLICE.md.
+
+Una obstrucción en la escala 4/3 obligaría a que una misma colección de filas genere muchas familias a la vez. Si H=L^(δ+o(1)), 0≤δ<1, hay al menos
+
+    L^(−o(1)) max{L⁴/H^(3/2), min(L⁴/H, L⁵/H³)}
+
+diferencias d y por cada una al menos L^(3−o(1))/H rectas. En la familia de d, cada recta x+jhp tiene pareja x+jkq, con hp−kq=d, mcd(h,k)=1 y sin repetir ninguno de los primos usados por la familia. En cada tiempo las primeras coordenadas de las parejas toman como máximo L^(2+o(1)) valores si se admite omitir o(H) tiempos por recta. Hasta δ=2/3 inclusive se tienen todas las proyecciones con cota L^(2+o(1))√H. A δ=2/3 esta última cota no ahorra una potencia frente al tamaño mínimo garantizado para la familia.
+
+El paso crucial fue contar también los pasos dilatados akq con a≤H. El número de divisores controla las representaciones repetidas. La criba grande da un segundo control sobre las diferencias cuando H es corto. En particular hasta δ=1/2 se obtiene el número de diferencias máximo en exponente. Al separar las etiquetas muy repetidas antes del emparejamiento, se pierde solo un factor subpolinómico.
+
+### Barrera comprobada y revisión
+
+El corolario 3 es condicional. Un enunciado anterior imponía una desigualdad de proyecciones sobre todas las rectas. El árbitro señaló que en ese caso ya bastaba dividir el intervalo en bloques cortos, como en el apéndice A de Chen y Korsky. El nuevo enunciado solo exige el control fuera de un conjunto reducido de diferencias que puede depender de las filas. No presupone una unión pequeña de las filas.
+
+La proposición 4 da una barrera matemática precisa. Incluso si se admiten hasta L^(4−η) diferencias excepcionales, fijarlas antes de las filas en el caso de tiempos fijos equivale a la desigualdad general de proyecciones enteras. La prueba toma potencias cartesianas, comprime con un funcional lineal aleatorio sobre un cuerpo primo y traslada las pendientes a dos productos de primos. El paso final funciona incluso con h y k de orden L/H. Para H=3 las rectas 0, j−1 y 3−j excluyen todo exponente inferior a 3/2 en esa versión. La proposición no demuestra que la variante dependiente de las filas sea más fácil.
+
+Otras vías que no se cerraron fueron intentar hacer inyectiva la proyección en el centro y obtener la energía aditiva óptima de sus vecinos. La estimación de colisiones para las otras proyecciones no da ese control. Tampoco basta prolongar los caminos. Incluso con todas las proyecciones de tamaño L², la razón de exponentes garantizada cae de 3/2 a (3−δ)/2. El exponente 1,675130… de Katz y Tao empleado en los lemas no alcanza ese umbral.
+
+Tres agentes distintos de los autores de las pruebas revisaron adversarialmente la comparación de exponentes, los caminos y la proposición de codificación. Las versiones corregidas pasaron las revisiones internas sin objeciones matemáticas pendientes. No hubo revisión humana ni verificación formal. [Ensayos](continuation_checks.py) y [salida esperada](checks.txt) se reproducen con «make check». Incluyen 150 evaluaciones racionales de las identidades, 16 momentos de intervalos trasladados, los 361 funcionales sobre el plano de 19 elementos por coordenada y seis enumeraciones de caminos. La terna codificada comprueba los seis primos y las proyecciones, sin alcanzar la cota asintótica de cardinalidad del corolario.
+
+### Estado y siguiente paso
+
+El enunciado sigue abierto. La cota incondicional del exponente sigue siendo 4/3. Para avanzar por esta vía hay que explotar el uso simultáneo de los mismos inicios b_p en muchas diferencias d. Como siguiente objetivo, para cada fila fija p estudiar el número de pares d,d′ con dos rectas seleccionadas que usan p y tienen centros distintos. Las diferencias de centros han de ser múltiplos pequeños de p. Una estimación que descarte familias de tamaño L^(3−o(1)) para todas salvo L^(4−c) diferencias, con c fijo positivo, en alguna cuadrícula fija y con proyecciones de tamaño L^(2+o(1)), rompería la barrera 4/3. La codificación del caso aislado varía las filas con d, y por eso no resuelve ese problema simultáneo.
+
+**Primer intento de comparar diferencias.** Para H fijo se usan al menos L^(7−o(1)) rectas contando sus repeticiones entre familias. Hay como máximo sL²=L^(5+o(1)) opciones de (p,x,h) para la primera recta. Por Cauchy hay al menos L^(9−o(1)) pares ordenados de apariciones de una misma recta, y los pares diagonales son despreciables. Hay hasta L^(8+o(1)) pares de diferencias. La escala media garantizada es por tanto solo L^(1−o(1)) rectas comunes. En un tiempo fijo j, la suma sobre todas las parejas d,d′ de los tamaños de V∩(V+jd)∩(V+jd′) es a lo sumo |V|³≤L^(9+o(1)), pues la terna de puntos recupera las dos diferencias. Las dos cuentas tienen el mismo exponente. Esta prueba directa por coincidencia de la recta completa no fuerza una contradicción. El siguiente caso a estudiar es la coincidencia del primo sin exigir igualdad de centros ni de multiplicadores.

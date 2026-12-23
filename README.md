@@ -1,13 +1,15 @@
 # Distinct multiples in translated intervals
 
-**Two partial results on [Erdős problem 711](https://erdosproblemaday.com/problem/711).**
+**Partial results on [Erdős problem 711](https://erdosproblemaday.com/problem/711).**
 Tony Montero Canete · 23 December 2026
+
+[Read the complete collection with bookmarks (PDF, 28 pages)](output/pdf/erdos-711.pdf)
 
 Write $f(n,m)$ for the least integer $L$ for which the open interval
 $(m,m+L)$ contains pairwise distinct integers $a_1,\dots,a_n$ with
 $k\mid a_k$. Set $F(n)=\max_m f(n,m)-1$ and define $h_{\mathbb P}(n)$
 analogously for primes up to $n$. The conjecture $F(n)\le n^{1+o(1)}$
-remains open. Both notes are drafts for mathematical review.
+remains open. All four notes are drafts for mathematical review.
 
 ## Upper bound
 
@@ -30,6 +32,43 @@ Theorem 4 proves $\theta\le\Lambda\le\max(\theta,(\sqrt{13}-3)/2)$.
 Thus $\Lambda=\theta$ whenever $\theta\ge0.3027756377\ldots$.
 This comparison alone does not reduce the unconditional upper exponent $4/3$.
 
+## Comparing the two exponents
+
+[Comparing distinct multiples for primes and general moduli](output/pdf/fibres.pdf) · [LaTeX](fibres.tex)
+
+For $0\le\theta\le\rho=(\sqrt{13}-3)/2$ the new comparison is
+
+$$
+\Lambda\le\max\left\{\frac{1+(\alpha-1)\theta}{4},\quad
+\sup_{a\in\mathbb Z_{\ge1}}
+\frac{a(1+a\theta)}{a^2+(3+\theta)a+4-2\theta}\right\}.
+$$
+
+This improves the combination of the earlier comparison and
+[Davis's transfer](https://itsdavis.com/solved-conjectures/results/erdos-711-distinct-multiples/transfer/)
+throughout $1/(9-\alpha)<\theta<\rho$. For example, a prime bound with
+$\theta=1/4$ would give $\Lambda<0.292196$. The argument uses two consecutive
+divisor moments for one large prime and the smallest degrees seen on a
+positive proportion of incidences for two large primes.
+
+## A necessary configuration at the upper exponent
+
+[Long sequences of projections from prime progressions](output/pdf/paths.pdf) · [LaTeX](paths.tex)
+
+If $\Lambda=1/3$, a single collection of prime progressions of length
+$L$ must produce many families of lines. At fixed $H\ge2$ there must be
+at least $L^{4-o(1)}$ differences $d$ with $L^{3-o(1)}$ lines each.
+Each family takes at most $L^{2+o(1)}$ values per time $1\le j\le H$.
+Each line $x+jhp$ has a partner $x+jkq$ at signed distance $jd$, and
+all prime labels $p,q$ in a family are distinct. Theorem 1 gives
+quantitative bounds when $H$ grows as a power of $L$.
+
+The conditional test in Corollary 3 allows the exceptional differences
+to depend on the chosen progressions. Proposition 4 shows that choosing
+the exceptions in advance would recover the unrestricted integer
+projection inequality for fixed $H$. This is an obstruction to simplifying
+the test. The test itself has not been proved.
+
 ## Lower bound
 
 [Long intervals without distinct prime multiples](output/pdf/centered.pdf) · [LaTeX](centered.tex)
@@ -50,7 +89,7 @@ stronger bound. Proposition 5 limits that test for arbitrary residue maps.
 ## Reproduction
 
 Run the following commands with Python 3.10 or later and standard LaTeX
-with pdfLaTeX, Latin Modern and microtype. Python needs no third-party packages.
+with pdfLaTeX, Latin Modern and microtype. The checks need no third-party packages. To assemble the single bookmarked PDF, install pypdf 6 in the active Python environment and run `make collection`. The individual papers and all tests can be reproduced separately.
 
 ~~~sh
 make check > actual.txt
@@ -65,6 +104,9 @@ make -B paper
 - [upper_checks.py](upper_checks.py) checks the arithmetic of the exponent
   and a mixed incidence count with auxiliary pivots. It includes a test with
   disjoint sets of rows and pivots.
+- [continuation_checks.py](continuation_checks.py) checks consecutive moments,
+  the two-prime encoding and six path counts. The finite configurations
+  test the counting identities. They are not asymptotic Hall obstructions.
 - [checks.txt](checks.txt) records the output. [RESEARCH.md](RESEARCH.md)
   contains sources, discarded approaches, review notes and the remaining problem.
 
